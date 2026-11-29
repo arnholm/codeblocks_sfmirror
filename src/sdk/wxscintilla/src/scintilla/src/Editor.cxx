@@ -326,7 +326,12 @@ Sci::Line Editor::LinesOnScreen() const {
 	const PRectangle rcClient = GetClientRectangle();
 	const int htClient = static_cast<int>(rcClient.bottom - rcClient.top);
 	//Platform::DebugPrintf("lines on screen = %d\n", htClient / lineHeight + 1);
-	return htClient / vs.lineHeight;
+/* C::B begin */
+	if (vs.lineHeight > 0)
+    return htClient / vs.lineHeight;
+  else
+    return htClient;
+/* C::B end */
 }
 
 Sci::Line Editor::LinesToScroll() const {
@@ -429,7 +434,12 @@ Sci::Position Editor::PositionFromLineX(Sci::Line lineDoc, int x) {
 }
 
 Sci::Line Editor::LineFromLocation(Point pt) const {
-	return cs.DocFromDisplay(static_cast<int>(pt.y) / vs.lineHeight + topLine);
+/* C::B begin */
+  if (vs.lineHeight + topLine > 0)
+  	return cs.DocFromDisplay(static_cast<int>(pt.y) / vs.lineHeight + topLine);
+  else
+  	return cs.DocFromDisplay(static_cast<int>(pt.y) / 1);
+/* C::B end */
 }
 
 void Editor::SetTopLine(Sci::Line topLineNew) {
@@ -3089,7 +3099,9 @@ SelectionPosition Editor::PositionUpOrDown(SelectionPosition spStart, int direct
 	if (vs.annotationVisible) {
 		const Sci::Line lineDoc = pdoc->LineFromPosition(spStart.Position());
 		const Point ptStartLine = LocationFromPosition(pdoc->LineStart(lineDoc));
-		const int subLine = static_cast<int>(pt.y - ptStartLine.y) / vs.lineHeight;
+/* C::B begin */
+		const int subLine = vs.lineHeight > 0 ? static_cast<int>(pt.y - ptStartLine.y) / vs.lineHeight : static_cast<int>(pt.y - ptStartLine.y);
+/* C::B end */
 
 		if (direction < 0 && subLine == 0) {
 			const Sci::Line lineDisplay = cs.DisplayFromDoc(lineDoc);
@@ -3362,7 +3374,7 @@ int Editor::HorizontalMove(unsigned int iMessage) {
 		SetRectangularRange();
 	} else if (sel.IsRectangular()) {
 		// Not a rectangular extension so switch to stream.
-		const SelectionPosition selAtLimit = 
+		const SelectionPosition selAtLimit =
 			(NaturalDirection(iMessage) > 0) ? sel.Limits().end : sel.Limits().start;
 		sel.selType = Selection::selStream;
 		sel.SetSelection(SelectionRange(selAtLimit));
@@ -7642,7 +7654,7 @@ sptr_t Editor::WndProc(unsigned int iMessage, uptr_t wParam, sptr_t lParam) {
 		std::vector<EdgeProperties>().swap(vs.theMultiEdge); // Free vector and memory, C++03 compatible
 		InvalidateStyleRedraw();
 		break;
-	
+
 	case SCI_GETACCESSIBILITY:
 		return SC_ACCESSIBILITY_DISABLED;
 
