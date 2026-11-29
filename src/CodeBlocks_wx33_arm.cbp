@@ -32,11 +32,6 @@
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
-					<Add option="-Wl,--enable-auto-image-base" />
-					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 				</Linker>
 			</Target>
 			<Target title="ConsoleRunner">
@@ -50,13 +45,6 @@
 					<Add option="-Os" />
 					<Add option="$(#CB_CPP_STD)" />
 				</Compiler>
-				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
-					<Add option="-Wl,--enable-auto-image-base" />
-					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
-				</Linker>
 			</Target>
 			<Target title="Squirrel">
 				<Option output="devel33_arm/squirrel" prefix_auto="1" extension_auto="1" />
@@ -91,6 +79,9 @@
 					<Add directory="sdk/wxscintilla/include" />
 				</ResourceCompiler>
 				<Linker>
+					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
+					<Add option="-Wl,--no-undefined" />
 					<Add library="gdi32" />
 				</Linker>
 			</Target>
@@ -121,6 +112,9 @@
 					<Add directory="sdk/scripting/bindings" />
 				</Compiler>
 				<Linker>
+					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
+					<Add option="-Wl,--no-undefined" />
 					<Add library="shfolder" />
 					<Add library="txml" />
 					<Add library="wxscintilla_cb" />
@@ -156,6 +150,8 @@
 					<Add option="-DcbDPI_AWARE_ON" />
 				</ResourceCompiler>
 				<Linker>
+					<Add option="-Wl,--enable-auto-import" />
+					<Add option="-Wl,--no-undefined" />
 					<Add library="codeblocks" />
 					<Add library="exchndl.dll" />
 					<Add library="shfolder" />
@@ -204,11 +200,9 @@
 					<Add directory="include/scripting/include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -237,11 +231,9 @@
 					<Add directory="plugins/astyle/astyle" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -268,11 +260,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -310,11 +300,6 @@
 					<Add option="-DDEPSLIB_WINDOWS" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
-					<Add option="-Wl,--enable-auto-image-base" />
-					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 				</Linker>
 			</Target>
 			<Target title="Compiler">
@@ -336,11 +321,9 @@
 					<Add directory="include/scripting/include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 					<Add library="depslib" />
@@ -371,11 +354,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -403,11 +384,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -434,11 +413,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -465,11 +442,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -496,11 +471,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -527,11 +500,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -558,11 +529,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -590,11 +559,9 @@
 					<Add directory="include/scripting/include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -621,11 +588,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -652,11 +617,9 @@
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
-					<Add option="-Wl,--export-all-symbols" />
-					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--enable-auto-image-base" />
+					<Add option="-Wl,--enable-auto-import" />
 					<Add option="-Wl,--no-undefined" />
-					<Add option="-mthreads" />
 					<Add library="codeblocks" />
 					<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 				</Linker>
@@ -678,7 +641,6 @@
 			<Add alias="Third-party libs" targets="tinyXML;AutoRevision;ConsoleRunner;Squirrel;scintilla;Compiler depslib;" />
 		</VirtualTargets>
 		<Compiler>
-			<Add option="-m64" />
 			<Add option="-Wall" />
 			<Add option="$(#CB_RELEASE_TYPE)" />
 			<Add option="-pipe" />
@@ -701,12 +663,6 @@
 			<Add directory="$(#wx33_arm.lib)/clang_x64_dll_mono/msw$(WX_SUFFIX)" />
 		</ResourceCompiler>
 		<Linker>
-			<Add option="-m64" />
-			<Add option="-Wl,--export-all-symbols" />
-			<Add option="-Wl,--enable-auto-import" />
-			<Add option="-Wl,--enable-auto-image-base" />
-			<Add option="-Wl,--no-undefined" />
-			<Add option="-mthreads" />
 			<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 			<Add directory="$(#wx33_arm.lib)/clang_x64_dll_mono" />
 			<Add directory="devel33_arm" />
