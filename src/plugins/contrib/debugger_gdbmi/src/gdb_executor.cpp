@@ -439,11 +439,9 @@ void GDBExecutor::ForceStop()
 
         Execute(wxT("-gdb-exit")); //should be -gdb-exit
 
-        // Wait max 12 seconds for idbEngine & idbShell to terminate            //changed from 125 to 12
-        int waitMaxSecs = (12 << 1);
-
-        waitMaxSecs = 3<<1;
-        for (int ii=0; ii<waitMaxSecs; ++ii)
+        // Wait max 3 seconds for idbEngine & idbShell to terminate
+        const int waitMaxSecs = (3 << 1);  // changed from 125 to 12, later from 12 to 3
+        for (int ii = 0; ii < waitMaxSecs; ++ii)
         {
             if (IsProcessRunning(m_pid))
             {
