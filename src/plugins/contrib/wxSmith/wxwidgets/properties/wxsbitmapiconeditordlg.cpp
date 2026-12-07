@@ -93,6 +93,8 @@ static const wxChar* PredefinedIds[] =
 #endif
 #if wxCHECK_VERSION(3, 1, 6)
     _T("wxART_WX_LOGO"),
+    _T("wxART_STOP"),
+    _T("wxART_REFRESH"),
 #endif
     nullptr
 };
