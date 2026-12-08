@@ -22,6 +22,7 @@
     #include <wx/stattext.h>
     #include <wx/settings.h>
     #include <wx/toolbar.h>
+    #include <wx/app.h>
 
     #include "cbeditor.h"
     #include "configmanager.h"
@@ -538,6 +539,10 @@ void ThreadSearchView::OnThreadExit()
     // because delete is performed in the base class.
     // We reset the pointer to be sure it is not used.
     m_pFindThread = nullptr;
+    wxTheApp->CallAfter([this]() {
+        wxTimerEvent dummyEvent(m_Timer);
+        OnTmrListCtrlUpdate(dummyEvent);
+    });
 
     if (m_StoppingThread > 0)
         m_StoppingThread--;
