@@ -969,6 +969,7 @@ int Debugger_GDB_MI::LaunchDebugger(wxString const &debugger, wxString const &de
                                     int pid, bool isConsole, StartType start_type)
 // ----------------------------------------------------------------------------
 {
+    wxUnusedVar(isConsole); // (26/12/10)
     ProjectManager &project_manager = *Manager::Get()->GetProjectManager();
     cbProject* m_project = project_manager.GetActiveProject();
     Compiler* compiler;
@@ -1064,7 +1065,7 @@ int Debugger_GDB_MI::LaunchDebugger(wxString const &debugger, wxString const &de
     //-m_actions.Add(new dbg_mi::SimpleAction(_T("-data-display-radix D"), m_execution_logger)); //(ph 2024/03/06)
     // FIXME (ph#): undefined gdb/mi command
 
-    if(isConsole) // Console project target?
+    // Separate debuggee and debugger output avoiding massive "unparseable output" errors // (26/12/10)
     {
         if (platform::windows) // (ph 26/01/09)
         {

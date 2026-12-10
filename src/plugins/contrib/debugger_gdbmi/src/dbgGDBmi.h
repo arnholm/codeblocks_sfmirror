@@ -332,13 +332,14 @@ class Debugger_GDB_MI : public cbDebuggerPlugin
 };
 #endif // _Debugger_GDB_MI_PLUGIN_H_
 //-----Release-Feature-Fix------------------
-#define VERSION wxT("2.2.32 26/7/24")
+#define VERSION wxT("2.2.33 26/12/10")
 //------------------------------------------
 // Release - Current development identifier
 // Feature - User interface level
 // Fix     - bug fix or non UI breaking addition
 //
 //Versions
+// 2026/12/10   2.2.33 Separate debuggee and debugger output avoiding massive "unparseable output" errors
 // 2026/07/24   2.2.32 Use different special watch root names from other debuggers
 //                     to avoid wx3.3 new asserts. Like "Local vars" instead of "Locals"
 // 2026/06/28   2.2.31 Hide debugging code for release
