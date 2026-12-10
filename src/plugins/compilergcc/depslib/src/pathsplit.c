@@ -47,13 +47,22 @@ char *path_tostring(PATHSPLIT *f, char *buf)
 {
 	char *p = buf;
 	int i;
+	char* max_valid_buf_ptr = buf + MAXJPATH - 1;
 
 	for (i = 0; i < f->count; i++)
 	{
+		if (p + f->part[i].len >= max_valid_buf_ptr)
+		{
+			break;
+		}
 		memcpy(p, f->part[i].ptr, f->part[i].len);
 		p += f->part[i].len;
 		if (i + 1 < f->count)
 		{
+			if (p + 1 >= max_valid_buf_ptr)
+			{
+				break;
+			}
 			*p++ = SEP1;
 		}
 	}
@@ -81,6 +90,11 @@ void path_split(const char *path, PATHSPLIT *f)
 
 	while (*p)
 	{
+		if (f->count >= PATHPART_SIZE)
+		{
+			/*Should not hit on normal ops, added for safety.*/
+			break;
+		}
 		if ((*p == SEP1) || (*p == SEP2))
 		{
 			part = &f->part[f->count - 1];

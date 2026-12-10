@@ -22,9 +22,10 @@
 
 typedef struct _pathsplit PATHSPLIT;
 
+#define PATHPART_SIZE 64
 struct _pathsplit
 {
-	PATHPART part[64];
+	PATHPART part[PATHPART_SIZE];
 	int count;
 };
 
