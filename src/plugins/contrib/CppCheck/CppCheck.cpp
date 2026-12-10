@@ -29,9 +29,9 @@
     #include "macrosmanager.h"
 #endif
 
-#include <wx/busyinfo.h>
 #include <wx/filedlg.h>
 #include <wx/filefn.h>
+#include <wx/progdlg.h>
 #include <wx/utils.h>
 
 #include <tinyxml.h>
@@ -567,13 +567,17 @@ bool CppCheck::DoVersion(const wxString& app, const wxString& app_cfg)
 
 bool CppCheck::AppExecute(const wxString& app, const wxString& CommandLine, wxArrayString& Output, wxArrayString& Errors)
 {
-    wxWindowDisabler disableAll;
-    wxBusyInfo running(wxString::Format(_("Running %s... please wait (this may take several minutes)..."), app),
-                       Manager::Get()->GetAppWindow());
+    wxProgressDialog running(_("CppCheck/Vera++"),
+                             wxString::Format(_("Running %s... please wait (this may take several minutes)..."), app),
+                             100, Manager::Get()->GetAppWindow(),
+                             wxPD_APP_MODAL | wxPD_SMOOTH);
+    running.Pulse();
 
     AppendToLog(CommandLine);
     if ( -1 == wxExecute(CommandLine, Output, Errors, wxEXEC_SYNC) )
     {
+        running.Show(false);
+
         wxString msg;
         msg.Printf(_("Failed to launch %s.\nPlease setup the %s executable accordingly in the settings\n"
                      "and make sure it is also in the path so %s resources are found."), app, app, app);
@@ -586,15 +590,17 @@ bool CppCheck::AppExecute(const wxString& app, const wxString& CommandLine, wxAr
         return false;
     }
 
-    int Count = Output.GetCount();
-    for (int idxCount = 0; idxCount < Count; ++idxCount)
+    size_t Count = Output.GetCount();
+    for (size_t idxCount = 0; idxCount < Count; ++idxCount)
         AppendToLog(Output[idxCount]);
 
     Count = Errors.GetCount();
-    for (int idxCount = 0; idxCount < Count; ++idxCount)
+    for (size_t idxCount = 0; idxCount < Count; ++idxCount)
         AppendToLog(Errors[idxCount]);
 
-    if (!m_PATH.IsEmpty()) wxSetEnv(wxT("PATH"), m_PATH); // Restore
+    if (!m_PATH.empty())
+        wxSetEnv(wxT("PATH"), m_PATH); // Restore
+
     return true;
 }
 
