@@ -415,18 +415,23 @@ bool CppCheck::DoCppCheckParseXMLv2(TiXmlHandle& Handle)
         wxString Id;
         if (const char* IdValue = Error->Attribute("id"))
             Id = wxString::FromAscii(IdValue);
+
         wxString Severity;
         if (const char* SeverityValue = Error->Attribute("severity"))
             Severity = wxString::FromAscii(SeverityValue);
+
         wxString Message;
         if (const char* MessageValue = Error->Attribute("msg"))
             Message = wxString::FromAscii(MessageValue);
-        wxString CWE;
-        if (const char* CWEValue = Error->Attribute("cwe"))
-            CWE = wxString::FromAscii(CWEValue);
+
+        // wxString CWE;
+        // if (const char* CWEValue = Error->Attribute("cwe"))
+        //     CWE = wxString::FromAscii(CWEValue);
+
         wxString Verbose;
         if (const char* VerboseValue = Error->Attribute("verbose"))
             Verbose = wxString::FromAscii(VerboseValue);
+
         const wxString FullMessage = Id + _T(" : ") + Severity + _T(" : ") + Verbose;
 
         wxString File;
