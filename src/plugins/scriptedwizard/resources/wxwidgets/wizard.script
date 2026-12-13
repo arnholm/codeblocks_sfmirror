@@ -36,7 +36,7 @@ LibWxSTC <- false; // STC Lib
 LibWxPropertyGrid <- false; // PropertyGrid Lib
 LibWxRibbon <- false; // Ribbon Lib
 LibWxLinkWinSock2 <- false; // On Windows, link with WinSock2 instead of WinSock
-WxVersion <- 0; // 0 - wx 3.0, 1 - wx 3.1, 2 - wx 3.2, 3 - wx 3.3
+WxVersion <- 0; // 0 - wx 3.0, 1 - wx 3.1, 2 - wx 3.2, 3 - wx 3.3, 4 - wx 3.4
 DebugTarget <- 1; // Target Type; 0 - Console, 1 - GUI
 ReleaseTarget <- 1; // Target Type; 0 - Console, 1 - GUI
 FileName <- _T(""); // Filename for wizard
@@ -70,7 +70,7 @@ function BeginWizard()
         Wizard.AddInfoPage(_T("WxIntro"), intro_msg);
         Wizard.AddGenericSingleChoiceListPage(_T("wxVersionPage"),
                                               _("Please select the wxWidgets version you want to use"),
-                                              _T("wxWidgets 3.0;wxWidgets 3.1;wxWidgets 3.2;wxWidgets 3.3"),
+                                              _T("wxWidgets 3.0;wxWidgets 3.1;wxWidgets 3.2;wxWidgets 3.3;wxWidgets 3.4"),
                                               WxVersion); // select wxwidgets version
         Wizard.AddProjectPathPage();
         Wizard.AddPage(_T("WxProjDetails"));
@@ -101,7 +101,7 @@ function BeginWizard()
         Wizard.AddInfoPage(_T("WxIntro"), intro_msg);
         Wizard.AddGenericSingleChoiceListPage(_T("wxVersionPage"),
                                               _("Please select the wxWidgets version you want to use."),
-                                              _T("wxWidgets 3.0;wxWidgets 3.1;wxWidgets 3.2;wxWidgets 3.3"),
+                                              _T("wxWidgets 3.0;wxWidgets 3.1;wxWidgets 3.2;wxWidgets 3.3;wxWidgets 3.4"),
                                               WxVersion); // select wxwidgets version
         if (PLATFORM == PLATFORM_MSW)
             Wizard.AddGenericSelectPathPage(_T("WxPath"), wxpath_msg, _("wxWidgets' location:"), _T("$(#wx)"));
@@ -367,6 +367,8 @@ function OnLeave_WxConf(fwd)
             lib_wxver = _T("32");
         else if (WxVersion == 3)
             lib_wxver = _T("33");
+        else if (WxVersion == 4)
+            lib_wxver = _T("34");
 
         // Now set the global variables
         LibPrefix = lib_prefix; // Prefix of lib name
@@ -520,6 +522,8 @@ function OnLeave_WxConfUnix(fwd)
             LibWxVer = _T("3.2");
         else if (WxVersion == 3)
             LibWxVer = _T("3.3");
+        else if (WxVersion == 4)
+            LibWxVer = _T("3.4");
 
         // Ask the user whether wizard shall add PCH support when empty Project is selected
         if (IsEmpty && WantPCH)
@@ -1132,10 +1136,16 @@ function SetupTarget(target, is_debug)
             target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("png"), false));
             target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("jpeg"), false));
             target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("tiff"), false));
+            if (WxVersion >= 3)
+                target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("webp"), false));
             target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("zlib"), false));
             target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("regex"), true));
             if (LibWxSTC)
+            {
                 target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("scintilla"), false));
+                if (WxVersion >= 3)
+                    target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("lexilla"), false));
+            }
             if (LibWxXML)
                 target.AddLinkLib(GetMSWwxLibrary3rdPartyFileName(_T("expat"), false));
         }
