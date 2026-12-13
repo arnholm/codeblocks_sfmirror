@@ -2402,7 +2402,7 @@ void ParserThread::HandleFunction(wxString& name, bool isOperator, bool isPointe
             else if (peek == ParserConsts::kw_throw)
             {
                 // Handle something like: std::string MyClass::MyMethod() throw(std::exception)
-                wxString arg = m_Tokenizer.GetToken(); // eat args ()
+                m_Tokenizer.GetToken(); // eat args ()
             }
             else if (peek == ParserConsts::kw_try)
             {
