@@ -226,11 +226,11 @@ CodeSnippetsWindow::CodeSnippetsWindow(wxWindow* parent)
 // ----------------------------------------------------------------------------
     : wxPanel(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize,wxTAB_TRAVERSAL,wxT("csPanel"))
 {
-    m_SnippetsTreeCtrl = 0;
-    m_SearchSnippetCtrl= 0;
-    m_SearchCfgBtn = 0;
+    m_SnippetsTreeCtrl = nullptr;
+    m_SearchSnippetCtrl= nullptr;
+    m_SearchCfgBtn = nullptr;
     m_isCheckingForExternallyModifiedFiles = false;
-    pTiXmlDoc = 0;
+    pTiXmlDoc = nullptr;
     m_bIsEditingLabel = false;
 
     if (not GetConfig()->pMainFrame)
@@ -338,7 +338,7 @@ void CodeSnippetsWindow::OnAppClose(wxCloseEvent& event)
     if (not GetConfig())
     {
         Destroy();
-        GetConfig()->pSnippetsWindow = 0;
+        GetConfig()->pSnippetsWindow = nullptr;
     }
 
     event.Skip();
@@ -440,7 +440,13 @@ void CodeSnippetsWindow::OnSearchCfg(wxCommandEvent& /*event*/)
 void CodeSnippetsWindow::OnSearch(wxCommandEvent& /*event*/)
 // ----------------------------------------------------------------------------
 {
-    // when search window is emtpy, reset the root item name
+    // wxTextCtrl construction in InitDlg() fires this event, at least on GTK,
+    // but m_SnippetsTreeCtrl has not been created yet so the plugin crashed
+    // See https://forums.codeblocks.org/index.php/topic,26424.msg179421.html#msg179421
+    if (!GetSnippetsTreeCtrl())
+        return;
+
+    // when search window is empty, reset the root item name
     if (m_SearchSnippetCtrl->GetValue().IsEmpty())
     {
         // Reset the root node's title
@@ -925,7 +931,7 @@ void CodeSnippetsWindow::OnMnuCopy(wxCommandEvent& event)
 {
     // copy a tree item structure
     SetActiveMenuId( event.GetId() );
-    if (pTiXmlDoc) { delete pTiXmlDoc; pTiXmlDoc = 0;}
+    if (pTiXmlDoc) { delete pTiXmlDoc; pTiXmlDoc = nullptr;}
     pTiXmlDoc = GetSnippetsTreeCtrl()->CopyTreeNodeToXmlDoc( GetAssociatedItemID() );
 }
 // ----------------------------------------------------------------------------
@@ -948,7 +954,7 @@ void CodeSnippetsWindow::OnMnuPaste(wxCommandEvent& event)
     }
 
     GetSnippetsTreeCtrl()->CopyXmlDocToTreeNode( pTiXmlDoc, targetItem  );
-    if (pTiXmlDoc){ delete pTiXmlDoc; pTiXmlDoc = 0; }
+    if (pTiXmlDoc){ delete pTiXmlDoc; pTiXmlDoc = nullptr; }
 }
 // ----------------------------------------------------------------------------
 void CodeSnippetsWindow::OnMnuConvertToCategory(wxCommandEvent& event)
