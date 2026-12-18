@@ -443,7 +443,7 @@ void CodeSnippetsWindow::OnSearch(wxCommandEvent& /*event*/)
     // wxTextCtrl construction in InitDlg() fires this event, at least on GTK,
     // but m_SnippetsTreeCtrl has not been created yet so the plugin crashed
     // See https://forums.codeblocks.org/index.php/topic,26424.msg179421.html#msg179421
-    if (!GetSnippetsTreeCtrl())
+    if (!m_SearchSnippetCtrl || !GetSnippetsTreeCtrl())
         return;
 
     // when search window is empty, reset the root item name
