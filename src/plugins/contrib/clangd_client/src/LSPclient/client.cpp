@@ -3699,7 +3699,7 @@ void ProcessLanguageClient::CheckForTooLongCommandLine(wxString& executableCmd, 
     }
 }//end CheckForTooLongCommandLine()
 // ----------------------------------------------------------------------------
-wxArrayString ProcessLanguageClient::GetCompileFileCommand(ProjectBuildTarget* pTarget, ProjectFile* pf) const
+wxArrayString ProcessLanguageClient::GetCompileFileCommand(ProjectBuildTarget* pTarget, ProjectFile* pf)
 // ----------------------------------------------------------------------------
 {
     // This code lifted from directcommand.cpp
@@ -3801,7 +3801,17 @@ wxArrayString ProcessLanguageClient::GetCompileFileCommand(ProjectBuildTarget* p
         CCLogger::Get()->DebugLog(wxString::Format(_T("GetCompileFileCommand[2]: source_file='%s'."),
                                                     source_file.wx_str()));
     #endif
-        cb::shared_ptr<CompilerCommandGenerator> generator(compiler ? compiler->GetCommandGenerator(pProject) : nullptr);
+        std::shared_ptr<CompilerCommandGenerator> generator;
+        const auto& it = m_generators.find(pTarget);
+        if (it == m_generators.end())
+        {
+            generator.reset(compiler->GetCommandGenerator(pProject));
+            m_generators.emplace(pTarget, generator);
+        }
+        else
+        {
+            generator = it->second;
+        }
         generator->GenerateCommandLine(compiler_cmd, pTarget, pf, source_file, object,
                                           pfd.object_file_flat, pfd.dep_file);
     }

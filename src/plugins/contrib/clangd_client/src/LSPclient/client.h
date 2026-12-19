@@ -6,9 +6,9 @@
 #ifndef LSP_CLIENT_H
 #define LSP_CLIENT_H
 
-
-#include "transport.h"
+#include "compilercommandgenerator.h"
 #include "protocol.h"
+#include "transport.h"
 #include <thread>
 
 //#include "windows.h"
@@ -389,6 +389,7 @@ class ProcessLanguageClient : public wxEvtHandler, private LanguageClient
         json jdb = json::array();
 
         std::vector<wxString> m_CompileCommandsFiles;
+        std::unordered_map<ProjectBuildTarget*, std::shared_ptr<CompilerCommandGenerator>> m_generators;
 
         bool m_compileCommandsPopulated{false};
         //(christo 2024/06/26)end
@@ -431,7 +432,7 @@ class ProcessLanguageClient : public wxEvtHandler, private LanguageClient
         int  GetCompilationDatabaseEntry(wxArrayString& returnArray, cbProject* pProject, wxString filename);
         void UpdateCompilationDatabase(cbProject* pProject, wxString filename);
         bool AddFileToCompileDBJson(cbProject* pProject, ProjectBuildTarget* pTarget, const wxString& argFullFilePath, json* pJson);
-        wxArrayString GetCompileFileCommand(ProjectBuildTarget* target, ProjectFile* pf) const ;
+        wxArrayString GetCompileFileCommand(ProjectBuildTarget* target, ProjectFile* pf);
         size_t GetCompilerDriverIncludesByFile(wxArrayString& resultArray, cbProject* pProject, wxString filename);
         wxString CreateLSPClientLogName(int pid, const cbProject* pProject);
         wxString FindCompileCommandsJson(const wxString& sourceFilename); // (ph 26/08/18)
