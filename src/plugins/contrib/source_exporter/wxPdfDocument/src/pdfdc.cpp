@@ -598,7 +598,7 @@ wxAffineMatrix2D
 wxPdfDCImpl::GetTransformMatrix() const
 {
   wxCHECK_MSG(m_pdfDocument, wxAffineMatrix2D(), wxS("Invalid PDF DC"));
-  return m_matrix; 
+  return m_matrix;
 }
 
 void
@@ -751,7 +751,7 @@ wxPdfDCImpl::DoDrawSpline(const wxPointList* points)
   m_pdfDocument->CurveTo(bx1, by1, bx2, by2, bx3, by3);
 
 #if !wxUSE_STL
-  while ((node = node->GetNext()) != NULL)
+  while ((node = node->GetNext()) != nullptr)
 #else
   while ((node = node->GetNext()))
 #endif // !wxUSE_STL
@@ -1102,7 +1102,7 @@ wxPdfDCImpl::DoDrawRotatedText(const wxString& text, wxCoord x, wxCoord y, doubl
 
   m_pdfDocument->StartTransform();
   SetupTextAlpha();
-  
+
   // Draw all text line by line
   for (size_t lineNum = 0; lineNum < lines.size(); lineNum++)
   {

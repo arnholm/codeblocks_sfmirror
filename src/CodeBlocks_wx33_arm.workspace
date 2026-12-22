@@ -23,6 +23,9 @@
 		<Project filename="plugins/contrib/wxSmithAui/wxSmithAui_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 			<Depends filename="plugins/contrib/wxSmith/wxSmith_wx33_arm.cbp" />
+		<Project filename="plugins/contrib/debugger_gdbmi/debugger_gdbmi_wx33_arm.cbp">
+			<Depends filename="CodeBlocks_wx33_arm.cbp" />
+		</Project>
 		</Project>
 		<Project filename="plugins/headerguard/headerguard_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
@@ -87,7 +90,7 @@
 		<Project filename="plugins/contrib/FileManager/FileManager_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 		</Project>
- 		<Project filename="plugins/contrib/FortranProject/FortranProject_cbsvn_wx33_arm.cbp">
+		<Project filename="plugins/contrib/FortranProject/FortranProject_cbsvn_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 		</Project>
 		<Project filename="plugins/contrib/headerfixup/headerfixup_wx33_arm.cbp">
@@ -136,11 +139,9 @@
 		<Project filename="plugins/contrib/SmartIndent/SmartIndent_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 		</Project>
-    <!--
 		<Project filename="plugins/contrib/source_exporter/Exporter_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 		</Project>
-    -->
 		<Project filename="plugins/contrib/SpellChecker/SpellChecker_wx33_arm.cbp">
 			<Depends filename="CodeBlocks_wx33_arm.cbp" />
 		</Project>
