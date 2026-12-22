@@ -13,8 +13,8 @@
 				<Option type="2" />
 				<Option compiler="llvm-mingw-arm64_compiler" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DEXPORT_LIB" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include/tinyxml" />
 				</Compiler>
 			</Target>
@@ -53,8 +53,8 @@
 				<Option type="2" />
 				<Option compiler="llvm-mingw-arm64_compiler" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DEXPORT_LIB" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include/scripting/include" />
 				</Compiler>
 			</Target>
@@ -65,12 +65,12 @@
 				<Option type="2" />
 				<Option compiler="llvm-mingw-arm64_compiler" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-D__WX__" />
 					<Add option="-DWINVER=0x0501" />
 					<Add option="-DLINK_LEXERS" />
 					<Add option="-DSCI_LEXER" />
 					<Add option="-DWXMAKINGDLL_SCI" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="sdk/wxscintilla/src/scintilla/include" />
 					<Add directory="sdk/wxscintilla/src/scintilla/src" />
 					<Add directory="sdk/wxscintilla/src/scintilla/lexlib" />
@@ -96,10 +96,10 @@
 				<Option projectLinkerOptionsRelation="2" />
 				<Compiler>
 					<Add option="-Woverloaded-virtual" />
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DEXPORT_LIB" />
 					<Add option="-DEXPORT_EVENTS" />
 					<Add option="-DWXMAKINGDLL_SCI" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="include/tinyxml" />
 					<Add directory="include/scripting/include" />
@@ -122,8 +122,7 @@
 					<Add library="gdi32" />
 				</Linker>
 				<ExtraCommands>
-					<Add before="cmd /c if exist M:\Private\CB\CodeBlocks\CodeBlocks $(TARGET_OBJECT_DIR)\autorevision.exe +wx +int +t M:\Private\CB\CodeBlocks\CodeBlocks include/autorevision.h M:\Bin\SmartSVN\Subversion\svn.exe" />
-					<Add before="cmd /c if exist D:\Users\Martin\Documents\Code\CodeBlocks_Projects\CodeBlocks\CodeBlocks $(TARGET_OBJECT_DIR)\autorevision.exe +wx +int +t D:\Users\Martin\Documents\Code\CodeBlocks_Projects\CodeBlocks\CodeBlocks include/autorevision.h D:\Devel\SmartSVN\Subversion\svn.exe" />
+					<Add before="$(TARGET_OBJECT_DIR)\autorevision +wx +int +t .. include/autorevision.h" />
 					<Add after="cmd /c if not exist devel33_arm\share\CodeBlocks mkdir devel33_arm\share\CodeBlocks" />
 					<Add after="zip -jq9 devel33_arm\share\CodeBlocks\manager_resources.zip sdk\resources\*.xrc" />
 					<Add after='cmd /c &quot;cd sdk\resources &amp; zip -0 -q ..\..\devel33_arm\share\CodeBlocks\manager_resources.zip images\*.png images\8x8\*.png images\10x10\*.png images\12x12\*.png images\16x16\*.png images\20x20\*.png images\24x24\*.png images\28x28\*.png images\32x32\*.png images\40x40\*.png images\48x48\*.png images\56x56\*.png images\64x64\*.png images\svg\*.svg&quot;' />
@@ -140,8 +139,8 @@
 				<Option parameters="--debug-log --no-dde --no-check-associations --multiple-instance --no-splash-screen --verbose -p debug" />
 				<Option projectLinkerOptionsRelation="2" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="include/scripting/include" />
 					<Add directory="exchndl/winarm/include" />
@@ -194,8 +193,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="include/scripting/include" />
 				</Compiler>
@@ -224,9 +223,9 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
 					<Add option="-DASTYLE_LIB" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="plugins/astyle/astyle" />
 				</Compiler>
@@ -255,8 +254,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -282,26 +281,6 @@
 					<Add option="-DDEPSLIB_WINDOWS" />
 				</Compiler>
 			</Target>
-			<Target title="Compiler depslib test">
-				<Option output="devel33_arm/depslib" prefix_auto="1" extension_auto="1" />
-				<Option working_dir="devel33_arm" />
-				<Option type="0" />
-				<Option compiler="llvm-mingw-arm64_compiler" />
-				<Option projectCompilerOptionsRelation="1" />
-				<Option projectLinkerOptionsRelation="1" />
-				<Option projectIncludeDirsRelation="1" />
-				<Option projectResourceIncludeDirsRelation="1" />
-				<Option projectLibDirsRelation="1" />
-				<Compiler>
-					<Add option="-Wall" />
-					<Add option="-Wextra" />
-					<Add option="-fno-strict-aliasing" />
-					<Add option="$(#CB_CPP_STD)" />
-					<Add option="-DDEPSLIB_WINDOWS" />
-				</Compiler>
-				<Linker>
-				</Linker>
-			</Target>
 			<Target title="Compiler">
 				<Option output="devel33_arm/share/CodeBlocks/plugins/compiler" prefix_auto="1" extension_auto="1" />
 				<Option working_dir="devel33_arm" />
@@ -314,8 +293,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="plugins/compilergcc/depslib/src" />
 					<Add directory="include/scripting/include" />
@@ -349,8 +328,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -378,9 +357,9 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
 					<Add option="-DCC_GLOBAL_DEBUG_OUTPUT=2" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -408,8 +387,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -437,8 +416,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -466,8 +445,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -495,8 +474,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -524,8 +503,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -553,8 +532,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 					<Add directory="include/scripting/include" />
 				</Compiler>
@@ -583,8 +562,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -612,8 +591,8 @@
 				<Option run_host_application_in_terminal="0" />
 				<Option projectLinkerOptionsRelation="1" />
 				<Compiler>
-					<Add option="$(#CB_CPP_STD)" />
 					<Add option="-DBUILDING_PLUGIN" />
+					<Add option="$(#CB_CPP_STD)" />
 					<Add directory="include" />
 				</Compiler>
 				<Linker>
@@ -722,9 +701,6 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="include/cbplugin.h">
-			<Option target="sdk" />
-		</Unit>
-		<Unit filename="include/cbprocess.h">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="include/cbproject.h">
@@ -1035,9 +1011,6 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="include/uservarmanager.h">
-			<Option target="sdk" />
-		</Unit>
-		<Unit filename="include/workspace_properties_dlg.h">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="include/workspaceloader.h">
@@ -1489,132 +1462,100 @@
 		<Unit filename="plugins/compilergcc/depslib/src/alloc.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/alloc.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/cache.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/cache.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/depslib.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/depslib.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/filent.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/filesys.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/fileunix.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/hash.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/hash.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/headers.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/headers.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/jam.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/lists.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/lists.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
-		</Unit>
-		<Unit filename="plugins/compilergcc/depslib/src/main.c">
-			<Option compilerVar="CC" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/newstr.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/newstr.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/pathsplit.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/pathsplit.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/pathsys.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/pathunix.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/regexp.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/regexp.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/search.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/search.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/timestamp.c">
 			<Option compilerVar="CC" />
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/depslib/src/timestamp.h">
 			<Option target="Compiler depslib" />
-			<Option target="Compiler depslib test" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/directcommands.cpp">
 			<Option target="Compiler" />
@@ -1650,9 +1591,6 @@
 			<Option target="Compiler" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/resources/compilers/compiler_dmd.xml">
-			<Option target="Compiler" />
-		</Unit>
-		<Unit filename="plugins/compilergcc/resources/compilers/compiler_gcc-mingw32.xml">
 			<Option target="Compiler" />
 		</Unit>
 		<Unit filename="plugins/compilergcc/resources/compilers/compiler_gcc-mingw64.xml">
@@ -2144,9 +2082,6 @@
 		<Unit filename="plugins/scriptedwizard/resources/d/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>
-		<Unit filename="plugins/scriptedwizard/resources/d_source/wizard.script">
-			<Option target="Scripted wizard" />
-		</Unit>
 		<Unit filename="plugins/scriptedwizard/resources/directx/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>
@@ -2210,12 +2145,6 @@
 		<Unit filename="plugins/scriptedwizard/resources/mcs51/wizard.xrc">
 			<Option target="Scripted wizard" />
 		</Unit>
-		<Unit filename="plugins/scriptedwizard/resources/msp430/wizard.script">
-			<Option target="Scripted wizard" />
-		</Unit>
-		<Unit filename="plugins/scriptedwizard/resources/msp430/wizard.xrc">
-			<Option target="Scripted wizard" />
-		</Unit>
 		<Unit filename="plugins/scriptedwizard/resources/ogre/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>
@@ -2232,9 +2161,6 @@
 			<Option target="Scripted wizard" />
 		</Unit>
 		<Unit filename="plugins/scriptedwizard/resources/qt4/wizard.script">
-			<Option target="Scripted wizard" />
-		</Unit>
-		<Unit filename="plugins/scriptedwizard/resources/qt4dll/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>
 		<Unit filename="plugins/scriptedwizard/resources/sdl/wizard.script">
@@ -2339,9 +2265,6 @@
 		<Unit filename="plugins/xpmanifest/windowsxplooknfeel.h">
 			<Option target="XP look &amp; feel" />
 		</Unit>
-		<Unit filename="scripts/gdb_types.script">
-			<Option target="Debugger" />
-		</Unit>
 		<Unit filename="scripts/make_dist.script">
 			<Option target="src" />
 		</Unit>
@@ -2409,9 +2332,6 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/cbplugin.cpp">
-			<Option target="sdk" />
-		</Unit>
-		<Unit filename="sdk/cbprocess.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/cbproject.cpp">
@@ -2568,34 +2488,34 @@
 		<Unit filename="sdk/mozilla_chardet/include/JpCntx.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Alignment.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Alignment.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Assertions.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Assertions.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Attributes.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Attributes.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Compiler.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Compiler.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Likely.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Likely.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/MacroArgs.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/NullPtr.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/NullPtr.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/TypedEnum.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/RefCountType.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Types.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/TypeTraits.h">
+		<Unit filename="sdk/mozilla_chardet/include/mfbt/mozilla/Util.h">
 			<Option target="sdk" />
 		</Unit>
-		<Unit filename="sdk/mozilla_chardet/include/mfbt/Types.h">
+		<Unit filename="sdk/mozilla_chardet/include/nsBig5Prober.h">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/include/nsCharSetProber.h">
@@ -2607,7 +2527,19 @@
 		<Unit filename="sdk/mozilla_chardet/include/nsEUCJPProber.h">
 			<Option target="sdk" />
 		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsEUCKRProber.h">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsEUCTWProber.h">
+			<Option target="sdk" />
+		</Unit>
 		<Unit filename="sdk/mozilla_chardet/include/nsEscCharsetProber.h">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsGB2312Prober.h">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsHebrewProber.h">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/include/nsLatin1Prober.h">
@@ -2617,6 +2549,12 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/include/nsPkgInt.h">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsSBCSGroupProber.h">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/include/nsSBCharSetProber.h">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/include/nsSJISProber.h">
@@ -2667,7 +2605,19 @@
 		<Unit filename="sdk/mozilla_chardet/include/xpcom/glue/nsMemory.h">
 			<Option target="sdk" />
 		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/Big5Freq.tab">
+			<Option target="sdk" />
+		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/CharDistribution.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/EUCKRFreq.tab">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/EUCTWFreq.tab">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/GB2312Freq.tab">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/JISFreq.tab">
@@ -2676,16 +2626,49 @@
 		<Unit filename="sdk/mozilla_chardet/src/JpCntx.cpp">
 			<Option target="sdk" />
 		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangBulgarianModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangCyrillicModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangGreekModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangHebrewModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangHungarianModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/LangThaiModel.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsBig5Prober.cpp">
+			<Option target="sdk" />
+		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsCharSetProber.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsEUCJPProber.cpp">
 			<Option target="sdk" />
 		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsEUCKRProber.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsEUCTWProber.cpp">
+			<Option target="sdk" />
+		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsEscCharsetProber.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsEscSM.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsGB2312Prober.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsHebrewProber.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsLatin1Prober.cpp">
@@ -2695,6 +2678,12 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsMBCSSM.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsSBCSGroupProber.cpp">
+			<Option target="sdk" />
+		</Unit>
+		<Unit filename="sdk/mozilla_chardet/src/nsSBCharSetProber.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/mozilla_chardet/src/nsSJISProber.cpp">
@@ -3340,9 +3329,6 @@
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/uservarmanager.cpp">
-			<Option target="sdk" />
-		</Unit>
-		<Unit filename="sdk/workspace_properties_dlg.cpp">
 			<Option target="sdk" />
 		</Unit>
 		<Unit filename="sdk/workspaceloader.cpp">
@@ -4360,9 +4346,6 @@
 		<Unit filename="wxsmith/manageglobsdlg.wxs">
 			<Option target="src" />
 		</Unit>
-		<Unit filename="wxsmith/workspace_properties_dlg.wxs">
-			<Option target="sdk" />
-		</Unit>
 		<Extensions>
 			<wxsmith version="1">
 				<gui name="wxWidgets" src="" main="" init_handlers="necessary" language="CPP" />
@@ -4386,7 +4369,6 @@
 					<wxDialog wxs="plugins/codecompletion/wxsmith/goto_function.wxs" src="plugins/codecompletion/gotofunctiondlg.cpp" hdr="plugins/codecompletion/gotofunctiondlg.h" fwddecl="1" i18n="1" name="GotoFunctionDlg" language="CPP" />
 					<wxDialog wxs="wxsmith/manageglobsdlg.wxs" src="src/manageglobsdlg.cpp" hdr="src/manageglobsdlg.h" fwddecl="0" i18n="1" name="ManageGlobsDlg" language="CPP" />
 					<wxDialog wxs="wxsmith/editprojectglobsdlg.wxs" src="src/editprojectglobsdlg.cpp" hdr="src/editprojectglobsdlg.h" fwddecl="0" i18n="1" name="EditProjectGlobsDlg" language="CPP" />
-					<wxScrollingDialog wxs="wxsmith/workspace_properties_dlg.wxs" src="sdk/workspace_properties_dlg.cpp" hdr="include/workspace_properties_dlg.h" fwddecl="1" i18n="1" name="WorkspacePropertiesDlg" language="CPP" />
 				</resources>
 			</wxsmith>
 		</Extensions>

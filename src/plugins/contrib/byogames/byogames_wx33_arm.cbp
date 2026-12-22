@@ -75,12 +75,8 @@
 		<Unit filename="byogames.h" />
 		<Unit filename="byogameselect.cpp" />
 		<Unit filename="byogameselect.h" />
-		<Unit filename="byominesweeper.cpp" />
-		<Unit filename="byominesweeper.h" />
 		<Unit filename="byosnake.cpp" />
 		<Unit filename="byosnake.h" />
-		<Unit filename="greenmap.bmp" />
-		<Unit filename="greenmap.xpm" />
 		<Unit filename="manifest.xml" />
 		<Unit filename="wxsmith/byoConf.wxs" />
 		<Unit filename="wxsmith/byoGameSelect.wxs" />

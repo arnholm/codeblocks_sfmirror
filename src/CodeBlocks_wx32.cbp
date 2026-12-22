@@ -464,7 +464,7 @@
 				</Linker>
 				<ExtraCommands>
 					<Add after="cmd /c if not exist devel32\share\CodeBlocks mkdir devel32\share\CodeBlocks" />
-					<Add after="zip -j9 devel32\share\CodeBlocks\occurrenceshighlighting.zip plugins\occurrenceshighlighting\resources\manifest.xml plugins\occurrenceshighlighting\resources\*.xrc" />
+					<Add after="zip -j9 devel32\share\CodeBlocks\OccurrencesHighlighting.zip plugins\occurrenceshighlighting\resources\manifest.xml plugins\occurrenceshighlighting\resources\*.xrc" />
 					<Mode after="always" />
 				</ExtraCommands>
 			</Target>
