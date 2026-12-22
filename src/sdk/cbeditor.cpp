@@ -2134,6 +2134,8 @@ bool cbEditor::SaveAs()
 bool cbEditor::SaveFoldState()
 {
     bool bRet = false;
+    if (-1 == m_pControl->ContractedFoldNext(0)) // -1 means: no more lines.
+        return bRet;
     if ((m_foldBackup = CreateEditor()))
     {
         ApplyStyles(m_foldBackup);

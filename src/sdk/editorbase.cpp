@@ -114,8 +114,7 @@ wxString EditorBase::CreateUniqueFilename()
 
 EditorBase::EditorBase(wxWindow* parent, const wxString& filename, bool addCustomEditor)
         : wxPanel(parent, -1),
-        m_IsBuiltinEditor(false),
-        m_WinTitle(filename)
+        m_IsBuiltinEditor(false)
 {
     m_pData = new EditorBaseInternalData(this);
 
@@ -147,6 +146,8 @@ const wxString& EditorBase::GetTitle() const
 
 void EditorBase::SetTitle(const wxString& newTitle)
 {
+    if (m_WinTitle.IsSameAs(newTitle))
+        return;
     m_WinTitle = newTitle;
     int mypage = Manager::Get()->GetEditorManager()->FindPageFromEditor(this);
     if (mypage != -1)
