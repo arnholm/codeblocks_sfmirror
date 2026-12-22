@@ -122,7 +122,7 @@
 					<Add library="gdi32" />
 				</Linker>
 				<ExtraCommands>
-					<Add before="$(TARGET_OBJECT_DIR)\autorevision +wx +int +t .. include/autorevision.h" />
+					<Add before="devel33_arm\autorevision +wx +int +t .. include/autorevision.h" />
 					<Add after="cmd /c if not exist devel33_arm\share\CodeBlocks mkdir devel33_arm\share\CodeBlocks" />
 					<Add after="zip -jq9 devel33_arm\share\CodeBlocks\manager_resources.zip sdk\resources\*.xrc" />
 					<Add after='cmd /c &quot;cd sdk\resources &amp; zip -0 -q ..\..\devel33_arm\share\CodeBlocks\manager_resources.zip images\*.png images\8x8\*.png images\10x10\*.png images\12x12\*.png images\16x16\*.png images\20x20\*.png images\24x24\*.png images\28x28\*.png images\32x32\*.png images\40x40\*.png images\48x48\*.png images\56x56\*.png images\64x64\*.png images\svg\*.svg&quot;' />

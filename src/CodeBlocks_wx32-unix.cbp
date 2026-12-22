@@ -17,7 +17,7 @@
 				</Compiler>
 			</Target>
 			<Target title="AutoRevision">
-				<Option output="$(TARGET_OBJECT_DIR)/autorevision" prefix_auto="1" extension_auto="1" />
+				<Option output="devel32/autorevision" prefix_auto="1" extension_auto="1" />
 				<Option object_output=".objs32" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -107,7 +107,7 @@
 					<Add library="squirrel" />
 				</Linker>
 				<ExtraCommands>
-					<Add before="$(TARGET_OBJECT_DIR)/autorevision +wx +int +t .. include/autorevision.h" />
+					<Add before="devel32/autorevision +wx +int +t .. include/autorevision.h" />
 					<Mode after="always" />
 				</ExtraCommands>
 			</Target>

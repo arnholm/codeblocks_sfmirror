@@ -18,7 +18,7 @@
 				</Compiler>
 			</Target>
 			<Target title="AutoRevision">
-				<Option output="$(TARGET_OBJECT_DIR)/autorevision" prefix_auto="1" extension_auto="1" />
+				<Option output="devel32/autorevision" prefix_auto="1" extension_auto="1" />
 				<Option object_output=".objs32_64" />
 				<Option type="1" />
 				<Option compiler="gcc" />
@@ -117,7 +117,7 @@
 					<Add library="gdi32" />
 				</Linker>
 				<ExtraCommands>
-					<Add before="$(TARGET_OBJECT_DIR)\autorevision +wx +int +t .. include/autorevision.h" />
+					<Add before="devel32\autorevision +wx +int +t .. include/autorevision.h" />
 					<Add after="cmd /c if not exist devel32_64\share\CodeBlocks mkdir devel32_64\share\CodeBlocks" />
 					<Add after="zip -jq9 devel32_64\share\CodeBlocks\manager_resources.zip sdk\resources\*.xrc" />
 					<Add after='cmd /c &quot;cd sdk\resources &amp; zip -0 -q ..\..\devel32_64\share\CodeBlocks\manager_resources.zip images\*.png images\8x8\*.png images\10x10\*.png images\12x12\*.png images\16x16\*.png images\20x20\*.png images\24x24\*.png images\28x28\*.png images\32x32\*.png images\40x40\*.png images\48x48\*.png images\56x56\*.png images\64x64\*.png images\svg\*.svg&quot;' />
