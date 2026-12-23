@@ -260,6 +260,88 @@ bool ProjectLoader::Open(const wxString& filename, TiXmlElement** ppExtensions)
 //        wxString minor = version->Attribute("minor");
     }
 
+    if (m_pProject && !(Manager::Get()->GetConfigManager(_T("app"))->ReadBool(_T("/environment/ignore_invalid_targets"), true)))
+    {
+        bool allCompilersDetected = true;
+        bool compilerDetected     = true;
+
+        // First check project global compiler is valid
+        wxString compilerID = m_pProject->GetCompilerID();
+        int compilerIdx = CompilerFactory::GetCompilerIndex(compilerID );
+        if (-1 != compilerIdx)
+        {
+            compilerDetected = (CompilerFactory::GetCompiler(compilerIdx)->AutoDetectInstallationDir() == adrDetected);
+            allCompilersDetected =  allCompilersDetected && compilerDetected;
+            if (!compilerDetected)
+                pMsg->LogError(wxString::Format(_("Project global compiler \"%s\" has not been found!"), compilerID));
+        }
+
+        // Second check all targets
+        ProjectBuildTarget* prjBuildTarget = nullptr;
+        wxArrayString virtuals = m_pProject->GetVirtualBuildTargets();
+        if (0==virtuals.GetCount())
+        {
+            for (int iBuildTarget = 0; iBuildTarget < m_pProject->GetBuildTargetsCount(); ++iBuildTarget)
+            {
+                prjBuildTarget = m_pProject->GetBuildTarget(iBuildTarget);
+                if (prjBuildTarget)
+                {
+                    compilerID = prjBuildTarget->GetCompilerID();
+                    compilerIdx = CompilerFactory::GetCompilerIndex(compilerID );
+                    if (compilerIdx != -1)
+                    {
+                        compilerDetected = (CompilerFactory::GetCompiler(compilerIdx)->AutoDetectInstallationDir() == adrDetected);
+                        allCompilersDetected = allCompilersDetected && compilerDetected;
+                        if (!compilerDetected)
+                        {
+                            pMsg->LogError(wxString::Format(_("Build target \"%s\" compiler \"%s\" has not been found!"),
+                                                            prjBuildTarget->GetTitle(), compilerID));
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+          for (size_t iVBT = 0; iVBT < virtuals.GetCount(); ++iVBT)
+          {
+              const wxArrayString virtTagGroup = m_pProject->GetVirtualBuildTargetGroup(virtuals[iVBT]);
+              for (size_t j = 0; j < virtTagGroup.GetCount(); ++j)
+              {
+                  prjBuildTarget = m_pProject->GetBuildTarget(virtTagGroup[j]);
+                  if (prjBuildTarget)
+                  {
+                      compilerID = prjBuildTarget->GetCompilerID();
+                      compilerIdx = CompilerFactory::GetCompilerIndex(compilerID );
+                      if (-1 != compilerIdx)
+                      {
+                          compilerDetected = (CompilerFactory::GetCompiler(compilerIdx)->AutoDetectInstallationDir() == adrDetected);
+                          allCompilersDetected = allCompilersDetected && compilerDetected;
+                          if (!compilerDetected)
+                          {
+                              pMsg->LogError(wxString::Format(_("Build target \"%s\" compiler \"%s\" has not been found!"),
+                                                              prjBuildTarget->GetTitle(), compilerID));
+                          }
+                      }
+                  }
+              }
+          }
+        }
+
+        if (!allCompilersDetected)
+        {
+            wxString msg(_("At least one of the compiler(s) defined in the project file cannot be located.\n"
+                           "You will need to manually fix the project compiler usage before you can build the project.\n"));
+            AnnoyingDialog dlg( _("ERROR - Compiler(s) not found"),              // const wxString& caption
+                                _("ProjectLoader - Project compiler not found"), // const wxString &id - used as C::B dialog ID string
+                                msg,                                             // const wxString& message
+                                wxART_ERROR,                                     // const wxArtID icon = wxART_INFORMATION
+                                AnnoyingDialog::OK,                              // dStyle style = YES_NO
+                                AnnoyingDialog::rtOK);                           // dReturnType defaultReturn = rtYES
+            dlg.ShowModal();
+        }
+    }
+
     pMsg->DebugLog(wxString::Format("Done loading project in %ld ms", sw.Time()));
     return true;
 }
