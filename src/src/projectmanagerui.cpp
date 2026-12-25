@@ -1441,7 +1441,7 @@ void ProjectManagerUI::OnProjectFileActivated(wxTreeEvent& event)
 
     if (ftd && ftd->GetKind() == FileTreeData::ftdkProject)
     {
-        if (ftd->GetProject() != pm->GetActiveProject())
+        if ((ftd->GetProject() != pm->GetActiveProject() && !cbHasRunningCompilers(Manager::Get()->GetPluginManager())))
             pm->SetProject(ftd->GetProject(), false);
 
         // prevent item expand state toggle when project is activated
@@ -2929,7 +2929,7 @@ void ProjectManagerUI::OnRenameFile(cb_unused wxCommandEvent& event)
                 AnnoyingDialog dialog(_("Close warning"),
                                       _("The file must be closed before renaming, continue?"),
                                       wxART_QUESTION, AnnoyingDialog::YES_NO, AnnoyingDialog::rtYES,
-                                      _("C&lose"), _("&Cancel"));
+                                      _("&Close"), _("&Cancel"));
                 if ((dialog.ShowModal() != AnnoyingDialog::rtYES) || !editorManager->Close(ed))
                     return;
             }
@@ -2984,7 +2984,7 @@ void ProjectManagerUI::MoveProjectUp(cbProject* project, bool warpAround)
 
     if (idx == 0)
     {
-         if (!warpAround)
+        if (!warpAround)
             return;
         else
             idx = pa->Count();
@@ -3015,7 +3015,7 @@ void ProjectManagerUI::MoveProjectDown(cbProject* project, bool warpAround)
 
     if (idx == (int)pa->Count() - 1)
     {
-         if (!warpAround)
+        if (!warpAround)
             return;
         else
             idx = 0;
