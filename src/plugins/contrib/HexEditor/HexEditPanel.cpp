@@ -161,43 +161,43 @@ HexEditPanel::HexEditPanel( const wxString& fileName, const wxString& title )
     --- Begin of comment which prevents calling Create() --
 
     //(*Initialize(HexEditPanel)
-    Create(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL, _T("wxID_ANY"));
+    Create(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL, "wxID_ANY");
 
     --- End of comment which prevents calling Create() --
     */
 
     BoxSizer1 = new wxBoxSizer(wxVERTICAL);
     BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
-    m_Status = new wxStaticText(this, ID_STATICTEXT1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
+    m_Status = new wxStaticText(this, ID_STATICTEXT1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT1");
     BoxSizer3->Add(m_Status, 1, wxALL|wxEXPAND, 5);
-    Button6 = new wxButton(this, ID_BUTTON10, _("Goto"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON10"));
+    Button6 = new wxButton(this, ID_BUTTON10, _("Goto"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON10");
     BoxSizer3->Add(Button6, 0, wxALIGN_CENTER_VERTICAL, 5);
-    Button5 = new wxButton(this, ID_BUTTON9, _("Search"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON9"));
+    Button5 = new wxButton(this, ID_BUTTON9, _("Search"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON9");
     BoxSizer3->Add(Button5, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
-    StaticLine2 = new wxStaticLine(this, ID_STATICLINE2, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL, _T("ID_STATICLINE2"));
+    StaticLine2 = new wxStaticLine(this, ID_STATICLINE2, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL, "ID_STATICLINE2");
     BoxSizer3->Add(StaticLine2, 0, wxALL|wxEXPAND, 5);
-    m_ColsModeBtn = new wxButton(this, ID_BUTTON7, _("Cols"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON7"));
+    m_ColsModeBtn = new wxButton(this, ID_BUTTON7, _("Cols"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON7");
     BoxSizer3->Add(m_ColsModeBtn, 0, wxALIGN_CENTER_VERTICAL, 5);
-    m_DigitBits = new wxButton(this, ID_BUTTON4, _("Hex"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON4"));
+    m_DigitBits = new wxButton(this, ID_BUTTON4, _("Hex"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON4");
     BoxSizer3->Add(m_DigitBits, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
-    m_BlockSize = new wxButton(this, ID_BUTTON6, _("1B"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON6"));
+    m_BlockSize = new wxButton(this, ID_BUTTON6, _("1B"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON6");
     BoxSizer3->Add(m_BlockSize, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
-    m_Endianess = new wxButton(this, ID_BUTTON5, _("BE"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON5"));
+    m_Endianess = new wxButton(this, ID_BUTTON5, _("BE"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON5");
     BoxSizer3->Add(m_Endianess, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
-    StaticLine1 = new wxStaticLine(this, ID_STATICLINE1, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL, _T("ID_STATICLINE1"));
+    StaticLine1 = new wxStaticLine(this, ID_STATICLINE1, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL, "ID_STATICLINE1");
     BoxSizer3->Add(StaticLine1, 0, wxALL|wxEXPAND, 5);
-    Button1 = new wxButton(this, ID_BUTTON1, _("Calc"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON1"));
+    Button1 = new wxButton(this, ID_BUTTON1, _("Calc"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON1");
     BoxSizer3->Add(Button1, 0, wxALIGN_CENTER_VERTICAL, 5);
-    Button4 = new wxButton(this, ID_BUTTON8, _("Test"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON8"));
+    Button4 = new wxButton(this, ID_BUTTON8, _("Test"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON8");
     BoxSizer3->Add(Button4, 0, wxRIGHT|wxALIGN_CENTER_VERTICAL, 5);
-    CheckBox1 = new wxCheckBox(this, ID_CHECKBOX1, _("Value preview"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_CHECKBOX1"));
+    CheckBox1 = new wxCheckBox(this, ID_CHECKBOX1, _("Value preview"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_CHECKBOX1");
     CheckBox1->SetValue(true);
     BoxSizer3->Add(CheckBox1, 0, wxRIGHT|wxALIGN_CENTER_VERTICAL, 5);
     BoxSizer1->Add(BoxSizer3, 0, wxEXPAND, 5);
     BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
-    m_DrawArea = new wxPanel(this, ID_PANEL1, wxDefaultPosition, wxDefaultSize, wxWANTS_CHARS|wxFULL_REPAINT_ON_RESIZE, _T("ID_PANEL1"));
+    m_DrawArea = new wxPanel(this, ID_PANEL1, wxDefaultPosition, wxDefaultSize, wxWANTS_CHARS|wxFULL_REPAINT_ON_RESIZE, "ID_PANEL1");
     BoxSizer2->Add(m_DrawArea, 1, wxEXPAND, 5);
-    m_ContentScroll = new wxScrollBar(this, ID_SCROLLBAR1, wxDefaultPosition, wxDefaultSize, wxSB_VERTICAL, wxDefaultValidator, _T("ID_SCROLLBAR1"));
+    m_ContentScroll = new wxScrollBar(this, ID_SCROLLBAR1, wxDefaultPosition, wxDefaultSize, wxSB_VERTICAL, wxDefaultValidator, "ID_SCROLLBAR1");
     m_ContentScroll->SetScrollbar(0, 1, 1, 1);
     BoxSizer2->Add(m_ContentScroll, 0, wxEXPAND, 0);
     BoxSizer1->Add(BoxSizer2, 1, wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND, 5);
@@ -206,45 +206,45 @@ HexEditPanel::HexEditPanel( const wxString& fileName, const wxString& title )
     FlexGridSizer1->AddGrowableCol(1);
     FlexGridSizer1->AddGrowableCol(4);
     FlexGridSizer1->AddGrowableCol(7);
-    StaticText1 = new wxStaticText(this, ID_STATICTEXT2, _("Byte:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT2"));
+    StaticText1 = new wxStaticText(this, ID_STATICTEXT2, _("Byte:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT2");
     FlexGridSizer1->Add(StaticText1, 1, wxEXPAND, 5);
-    m_ByteVal = new wxStaticText(this, ID_STATICTEXT3, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
+    m_ByteVal = new wxStaticText(this, ID_STATICTEXT3, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT3");
     FlexGridSizer1->Add(m_ByteVal, 1, wxEXPAND, 5);
     FlexGridSizer1->Add(5,5,1, wxALIGN_CENTER_VERTICAL, 5);
-    StaticText3 = new wxStaticText(this, ID_STATICTEXT4, _("Word:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT4"));
+    StaticText3 = new wxStaticText(this, ID_STATICTEXT4, _("Word:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT4");
     FlexGridSizer1->Add(StaticText3, 1, wxEXPAND, 5);
-    m_WordVal = new wxStaticText(this, ID_STATICTEXT5, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT5"));
+    m_WordVal = new wxStaticText(this, ID_STATICTEXT5, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT5");
     FlexGridSizer1->Add(m_WordVal, 1, wxEXPAND, 5);
     FlexGridSizer1->Add(5,5,1, wxALIGN_CENTER_VERTICAL, 5);
-    StaticText2 = new wxStaticText(this, ID_STATICTEXT6, _("Dword:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT6"));
+    StaticText2 = new wxStaticText(this, ID_STATICTEXT6, _("Dword:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT6");
     FlexGridSizer1->Add(StaticText2, 1, wxEXPAND, 5);
-    m_DwordVal = new wxStaticText(this, ID_STATICTEXT7, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT7"));
+    m_DwordVal = new wxStaticText(this, ID_STATICTEXT7, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT7");
     FlexGridSizer1->Add(m_DwordVal, 1, wxEXPAND, 5);
-    StaticText4 = new wxStaticText(this, ID_STATICTEXT8, _("Float:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT8"));
+    StaticText4 = new wxStaticText(this, ID_STATICTEXT8, _("Float:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT8");
     FlexGridSizer1->Add(StaticText4, 1, wxEXPAND, 5);
-    m_FloatVal = new wxStaticText(this, ID_STATICTEXT9, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT9"));
+    m_FloatVal = new wxStaticText(this, ID_STATICTEXT9, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT9");
     FlexGridSizer1->Add(m_FloatVal, 1, wxEXPAND, 5);
     FlexGridSizer1->Add(5,5,1, wxALIGN_CENTER_VERTICAL, 5);
-    StaticText6 = new wxStaticText(this, ID_STATICTEXT10, _("Double:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT10"));
+    StaticText6 = new wxStaticText(this, ID_STATICTEXT10, _("Double:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT10");
     FlexGridSizer1->Add(StaticText6, 1, wxEXPAND, 5);
-    m_DoubleVal = new wxStaticText(this, ID_STATICTEXT11, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT11"));
+    m_DoubleVal = new wxStaticText(this, ID_STATICTEXT11, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT11");
     FlexGridSizer1->Add(m_DoubleVal, 1, wxEXPAND, 5);
     FlexGridSizer1->Add(5,5,1, wxALIGN_CENTER_VERTICAL, 5);
-    StaticText8 = new wxStaticText(this, ID_STATICTEXT12, _("L-Double:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT12"));
+    StaticText8 = new wxStaticText(this, ID_STATICTEXT12, _("L-Double:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT12");
     FlexGridSizer1->Add(StaticText8, 1, wxEXPAND, 5);
-    m_LDoubleVal = new wxStaticText(this, ID_STATICTEXT13, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT13"));
+    m_LDoubleVal = new wxStaticText(this, ID_STATICTEXT13, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT13");
     FlexGridSizer1->Add(m_LDoubleVal, 1, wxEXPAND, 5);
     PreviewSizer->Add(FlexGridSizer1, 0, wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND, 5);
     BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
-    StaticText5 = new wxStaticText(this, ID_STATICTEXT14, _("Expression:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT14"));
+    StaticText5 = new wxStaticText(this, ID_STATICTEXT14, _("Expression:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT14");
     BoxSizer4->Add(StaticText5, 0, wxALIGN_CENTER_VERTICAL, 5);
-    m_Expression = new wxTextCtrl(this, ID_TEXTCTRL1, _("byte[ @ ]"), wxDefaultPosition, wxDefaultSize, wxTE_PROCESS_ENTER, wxDefaultValidator, _T("ID_TEXTCTRL1"));
+    m_Expression = new wxTextCtrl(this, ID_TEXTCTRL1, _("byte[ @ ]"), wxDefaultPosition, wxDefaultSize, wxTE_PROCESS_ENTER, wxDefaultValidator, "ID_TEXTCTRL1");
     BoxSizer4->Add(m_Expression, 1, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
-    Button3 = new wxButton(this, ID_BUTTON3, _("v"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON3"));
+    Button3 = new wxButton(this, ID_BUTTON3, _("v"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON3");
     BoxSizer4->Add(Button3, 0, wxRIGHT|wxEXPAND, 5);
-    Button2 = new wxButton(this, ID_BUTTON2, _T("\?"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON2"));
+    Button2 = new wxButton(this, ID_BUTTON2, "\?", wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON2");
     BoxSizer4->Add(Button2, 0, wxRIGHT|wxEXPAND, 5);
-    m_ExpressionVal = new wxStaticText(this, ID_STATICTEXT15, _T("-9999999999"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT15"));
+    m_ExpressionVal = new wxStaticText(this, ID_STATICTEXT15, "-9999999999", wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT15");
     BoxSizer4->Add(m_ExpressionVal, 1, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
     PreviewSizer->Add(BoxSizer4, 0, wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND, 5);
     BoxSizer1->Add(PreviewSizer, 0, wxEXPAND, 5);
@@ -269,51 +269,51 @@ HexEditPanel::HexEditPanel( const wxString& fileName, const wxString& title )
     MenuItem9 = new wxMenuItem((&m_ColsModeMenu), ID_MENUITEM9, _("Any"), wxEmptyString, wxITEM_NORMAL);
     m_ColsModeMenu.Append(MenuItem9);
     MenuItem10 = new wxMenu();
-    MenuItem11 = new wxMenuItem(MenuItem10, ID_MENUITEM11, _T("1"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem11 = new wxMenuItem(MenuItem10, ID_MENUITEM11, "1", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem11);
-    MenuItem12 = new wxMenuItem(MenuItem10, ID_MENUITEM12, _T("2"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem12 = new wxMenuItem(MenuItem10, ID_MENUITEM12, "2", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem12);
-    MenuItem13 = new wxMenuItem(MenuItem10, ID_MENUITEM13, _T("3"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem13 = new wxMenuItem(MenuItem10, ID_MENUITEM13, "3", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem13);
-    MenuItem14 = new wxMenuItem(MenuItem10, ID_MENUITEM14, _T("4"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem14 = new wxMenuItem(MenuItem10, ID_MENUITEM14, "4", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem14);
-    MenuItem15 = new wxMenuItem(MenuItem10, ID_MENUITEM15, _T("5"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem15 = new wxMenuItem(MenuItem10, ID_MENUITEM15, "5", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem15);
-    MenuItem16 = new wxMenuItem(MenuItem10, ID_MENUITEM16, _T("6"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem16 = new wxMenuItem(MenuItem10, ID_MENUITEM16, "6", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem16);
-    MenuItem17 = new wxMenuItem(MenuItem10, ID_MENUITEM17, _T("7"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem17 = new wxMenuItem(MenuItem10, ID_MENUITEM17, "7", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem17);
-    MenuItem18 = new wxMenuItem(MenuItem10, ID_MENUITEM18, _T("8"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem18 = new wxMenuItem(MenuItem10, ID_MENUITEM18, "8", wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem18);
     MenuItem10->AppendSeparator();
     MenuItem32 = new wxMenuItem(MenuItem10, ID_MENUITEM32, _("Other"), wxEmptyString, wxITEM_NORMAL);
     MenuItem10->Append(MenuItem32);
     m_ColsModeMenu.Append(ID_MENUITEM10, _("Exactly"), MenuItem10, wxEmptyString);
     MenuItem19 = new wxMenu();
-    MenuItem20 = new wxMenuItem(MenuItem19, ID_MENUITEM20, _T("2"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem20 = new wxMenuItem(MenuItem19, ID_MENUITEM20, "2", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem20);
-    MenuItem21 = new wxMenuItem(MenuItem19, ID_MENUITEM21, _T("3"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem21 = new wxMenuItem(MenuItem19, ID_MENUITEM21, "3", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem21);
-    MenuItem22 = new wxMenuItem(MenuItem19, ID_MENUITEM22, _T("4"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem22 = new wxMenuItem(MenuItem19, ID_MENUITEM22, "4", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem22);
-    MenuItem23 = new wxMenuItem(MenuItem19, ID_MENUITEM23, _T("5"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem23 = new wxMenuItem(MenuItem19, ID_MENUITEM23, "5", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem23);
-    MenuItem24 = new wxMenuItem(MenuItem19, ID_MENUITEM24, _T("6"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem24 = new wxMenuItem(MenuItem19, ID_MENUITEM24, "6", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem24);
-    MenuItem25 = new wxMenuItem(MenuItem19, ID_MENUITEM25, _T("7"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem25 = new wxMenuItem(MenuItem19, ID_MENUITEM25, "7", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem25);
-    MenuItem26 = new wxMenuItem(MenuItem19, ID_MENUITEM26, _T("8"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem26 = new wxMenuItem(MenuItem19, ID_MENUITEM26, "8", wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem26);
     MenuItem19->AppendSeparator();
     MenuItem27 = new wxMenuItem(MenuItem19, ID_MENUITEM27, _("Other"), wxEmptyString, wxITEM_NORMAL);
     MenuItem19->Append(MenuItem27);
     m_ColsModeMenu.Append(ID_MENUITEM19, _("Multiple of"), MenuItem19, wxEmptyString);
     MenuItem28 = new wxMenu();
-    MenuItem29 = new wxMenuItem(MenuItem28, ID_MENUITEM29, _T("2"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem29 = new wxMenuItem(MenuItem28, ID_MENUITEM29, "2", wxEmptyString, wxITEM_NORMAL);
     MenuItem28->Append(MenuItem29);
-    MenuItem30 = new wxMenuItem(MenuItem28, ID_MENUITEM30, _T("4"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem30 = new wxMenuItem(MenuItem28, ID_MENUITEM30, "4", wxEmptyString, wxITEM_NORMAL);
     MenuItem28->Append(MenuItem30);
-    MenuItem31 = new wxMenuItem(MenuItem28, ID_MENUITEM31, _T("8"), wxEmptyString, wxITEM_NORMAL);
+    MenuItem31 = new wxMenuItem(MenuItem28, ID_MENUITEM31, "8", wxEmptyString, wxITEM_NORMAL);
     MenuItem28->Append(MenuItem31);
     MenuItem28->AppendSeparator();
     MenuItem33 = new wxMenuItem(MenuItem28, ID_MENUITEM33, _("Other"), wxEmptyString, wxITEM_NORMAL);
@@ -604,6 +604,8 @@ void HexEditPanel::OnContentPaint( wxPaintEvent& /*event*/ )
     HexEditLineBuffer buff( m_Cols );
     char* content = new char[ m_Cols ];
 
+    const bool darkTheme = cbIsDarkTheme();
+
     wxColour backgrounds[ stCount ] =
     {
         GetBackgroundColour(),
@@ -614,10 +616,10 @@ void HexEditPanel::OnContentPaint( wxPaintEvent& /*event*/ )
 
     wxColour foregrounds[ stCount ] =
     {
-        *wxBLACK,
+        darkTheme ? *wxWHITE : *wxBLACK,
         *wxWHITE,
         *wxWHITE,
-        *wxBLACK,
+        darkTheme ? *wxWHITE : *wxBLACK,
     };
 
 
@@ -1502,7 +1504,7 @@ void HexEditPanel::ProcessGoto()
             break;
         }
 
-        cbMessageBox( _("Invalid offset !!!.\n") );
+        cbMessageBox( _("Invalid offset!\n"), _("Invalid offset") );
     }
 
     m_Current = offset;
@@ -1565,7 +1567,7 @@ void HexEditPanel::Onm_ExpressionText(wxCommandEvent& /*event*/)
 
 void HexEditPanel::OnButton2Click(wxCommandEvent& /*event*/)
 {
-    cbMessageBox( Expression::Parser::GetHelpString() );
+    cbMessageBox( Expression::Parser::GetHelpString(), _("Help") );
 }
 
 void HexEditPanel::OnExpressionTextEnter(wxCommandEvent& /*event*/)

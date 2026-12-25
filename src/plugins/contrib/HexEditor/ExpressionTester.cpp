@@ -72,41 +72,41 @@ void ExpressionTester::BuildContent(wxWindow* parent)
 	wxFlexGridSizer* FlexGridSizer1;
 	wxStaticBoxSizer* StaticBoxSizer1;
 
-	Create(parent, wxID_ANY, _("ExpressionTester"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER, _T("wxID_ANY"));
+	Create(parent, wxID_ANY, _("ExpressionTester"), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER, "wxID_ANY");
 	BoxSizer1 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxVERTICAL, this, wxEmptyString);
 	FlexGridSizer1 = new wxFlexGridSizer(0, 2, 5, 5);
 	FlexGridSizer1->AddGrowableCol(1);
 	FlexGridSizer1->AddGrowableRow(3);
-	StaticText1 = new wxStaticText(this, ID_STATICTEXT1, _("Expr:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
+	StaticText1 = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT1, _("Expr:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT1");
 	FlexGridSizer1->Add(StaticText1, 1, wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
-	m_Expr = new wxTextCtrl(this, ID_TEXTCTRL1, _T("1 + 2 * 3"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_TEXTCTRL1"));
+	m_Expr = new wxTextCtrl(StaticBoxSizer1->GetStaticBox(), ID_TEXTCTRL1, "1 + 2 * 3", wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_TEXTCTRL1");
 	BoxSizer3->Add(m_Expr, 1, wxALIGN_CENTER_VERTICAL, 5);
-	Button3 = new wxButton(this, ID_BUTTON3, _("v"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON3"));
+	Button3 = new wxButton(StaticBoxSizer1->GetStaticBox(), ID_BUTTON3, _("v"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON3");
 	BoxSizer3->Add(Button3, 0, wxLEFT|wxEXPAND, 5);
 	FlexGridSizer1->Add(BoxSizer3, 1, wxALL|wxEXPAND, 5);
-	StaticText2 = new wxStaticText(this, ID_STATICTEXT2, _("Parsing:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT2"));
+	StaticText2 = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT2, _("Parsing:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT2");
 	FlexGridSizer1->Add(StaticText2, 1, wxALIGN_CENTER_VERTICAL, 5);
-	m_Parsing = new wxStaticText(this, ID_STATICTEXT3, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
+	m_Parsing = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT3, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT3");
 	FlexGridSizer1->Add(m_Parsing, 1, wxEXPAND, 5);
-	StaticText4 = new wxStaticText(this, ID_STATICTEXT4, _("Result:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT4"));
+	StaticText4 = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT4, _("Result:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT4");
 	FlexGridSizer1->Add(StaticText4, 1, wxALIGN_CENTER_VERTICAL, 5);
-	m_Result = new wxStaticText(this, ID_STATICTEXT5, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT5"));
+	m_Result = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT5, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT5");
 	FlexGridSizer1->Add(m_Result, 1, wxEXPAND, 5);
-	StaticText3 = new wxStaticText(this, ID_STATICTEXT6, _("Code dump:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT6"));
+	StaticText3 = new wxStaticText(StaticBoxSizer1->GetStaticBox(), ID_STATICTEXT6, _("Code dump:"), wxDefaultPosition, wxDefaultSize, 0, "ID_STATICTEXT6");
 	FlexGridSizer1->Add(StaticText3, 1, wxALIGN_CENTER_VERTICAL, 5);
-	m_Dump = new wxTextCtrl(this, ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_MULTILINE|wxTE_READONLY, wxDefaultValidator, _T("ID_TEXTCTRL2"));
+	m_Dump = new wxTextCtrl(StaticBoxSizer1->GetStaticBox(), ID_TEXTCTRL2, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_MULTILINE|wxTE_READONLY, wxDefaultValidator, "ID_TEXTCTRL2");
 	FlexGridSizer1->Add(m_Dump, 1, wxEXPAND, 5);
 	StaticBoxSizer1->Add(FlexGridSizer1, 1, wxALL|wxEXPAND, 5);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
-	Button4 = new wxButton(this, ID_BUTTON4, _("Auto test"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON4"));
+	Button4 = new wxButton(StaticBoxSizer1->GetStaticBox(), ID_BUTTON4, _("Auto test"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_BUTTON4");
 	Button4->SetToolTip(_("Perform automatic parser and executor test"));
 	BoxSizer2->Add(Button4, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer2->Add(15,9,1, wxEXPAND, 5);
-	Button2 = new wxButton(this, ID_BUTTON2, _T("\?"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON2"));
+	Button2 = new wxButton(StaticBoxSizer1->GetStaticBox(), ID_BUTTON2, "\?", wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON2");
 	BoxSizer2->Add(Button2, 0, wxRIGHT|wxEXPAND, 5);
-	Button1 = new wxButton(this, ID_BUTTON1, _("Parse"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON1"));
+	Button1 = new wxButton(StaticBoxSizer1->GetStaticBox(), ID_BUTTON1, _("Parse"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON1");
 	BoxSizer2->Add(Button1, 0, wxRIGHT|wxEXPAND, 5);
 	StaticBoxSizer1->Add(BoxSizer2, 0, wxEXPAND, 5);
 	BoxSizer1->Add(StaticBoxSizer1, 1, wxALL|wxEXPAND, 5);
@@ -182,7 +182,7 @@ void ExpressionTester::OnButton1Click(wxCommandEvent& /*event*/)
 
 void ExpressionTester::OnButton2Click(wxCommandEvent& /*event*/)
 {
-    cbMessageBox( Expression::Parser::GetHelpString() );
+    cbMessageBox( Expression::Parser::GetHelpString(), _("Help") );
 
 }
 

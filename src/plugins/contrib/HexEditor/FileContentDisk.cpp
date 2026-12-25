@@ -22,7 +22,7 @@
 
 #include "FileContentDisk.h"
 #include "TestCasesHelper.h"
-#include "globals.h"
+#include <globals.h>
 
 #include <wx/utils.h>
 #include <wx/progdlg.h>
@@ -754,7 +754,7 @@ bool FileContentDisk::WriteFileEasiest( )
 
                 if ( m_File.Write( &block->data[pos], (size_t)thisSize ) != thisSize )
                 {
-                    cbMessageBox( _("Error occured while saving data") );
+                    cbMessageBox( _("Error occurred while saving data"), _("Error while saving data") );
                     m_Contents.erase( m_Contents.begin(), m_Contents.begin() + i );
                     m_Contents.insert( m_Contents.begin(), newBlock );
                     return false;
@@ -797,14 +797,14 @@ bool FileContentDisk::WriteFileTemporary()
     if ( wxFileExists( nameProposition ) )
     {
         cbMessageBox( _("Couldn't create temporary file.\n"
-                        "Any temporary name proposition was invalid") );
+                        "Any temporary name proposition was invalid"), _("Create temporary file failure") );
         return false;
     }
 
     wxFile fl( nameProposition, wxFile::write );
     if ( !fl.IsOpened() )
     {
-        cbMessageBox( _("Couldn't create temporary file.\n") );
+        cbMessageBox( _("Couldn't create temporary file.\n"), _("Create temporary file failure") );
         return false;
     }
 
@@ -812,7 +812,7 @@ bool FileContentDisk::WriteFileTemporary()
     {
         fl.Close();
         wxRemoveFile( nameProposition );
-        cbMessageBox( _("Couldn't write data to temporary file") );
+        cbMessageBox( _("Couldn't write data to temporary file"), _("Write failure") );
         return false;
     }
 
@@ -821,13 +821,13 @@ bool FileContentDisk::WriteFileTemporary()
 
     if ( !wxRenameFile( nameProposition, m_FileName, true ) )
     {
-        cbMessageBox( _("Couldn not replace old file with new one") );
+        cbMessageBox( _("Couldn't replace old file with new one"), _("Replace failure") );
         return false;
     }
 
     if ( !m_File.Open( m_FileName, wxFile::read_write ) )
     {
-        cbMessageBox( _("Couldn't reopen file after save") );
+        cbMessageBox( _("Couldn't reopen file after save"), _("Reopen failure") );
         return false;
     }
 
@@ -841,13 +841,13 @@ bool FileContentDisk::WriteToDifferentFile(const wxString& fileName)
     wxFile fl( fileName, wxFile::write );
     if ( !fl.IsOpened() )
     {
-        cbMessageBox( _("Can not create output file") );
+        cbMessageBox( _("Can not create output file"), _("Create output file failure") );
         return false;
     }
 
     if ( !WriteToFile( fl ) )
     {
-        cbMessageBox( _("Error while saving to file") );
+        cbMessageBox( _("Error while saving to file"), _("Save failure") );
         return false;
     }
 
@@ -855,7 +855,7 @@ bool FileContentDisk::WriteToDifferentFile(const wxString& fileName)
     m_FileName = fileName;
     if ( !m_File.Open( m_FileName ) )
     {
-        cbMessageBox( _("Couldn't reopen file after save") );
+        cbMessageBox( _("Couldn't reopen file after save"), _("Reopen failure") );
         return false;
     }
 
@@ -893,13 +893,13 @@ bool FileContentDisk::WriteToFile(wxFile& file)
                 size_t read = m_File.Read( buff, (size_t)thisSize );
                 if ( read != thisSize )
                 {
-                    cbMessageBox( _("Couldn't read data from original file") );
+                    cbMessageBox( _("Couldn't read data from original file"), _("Read failure") );
                     return false;
                 }
 
                 if ( file.Write( buff, read ) != read )
                 {
-                    cbMessageBox( _("Error while writing data") );
+                    cbMessageBox( _("Error while writing data"), _("Write failure") );
                     return false;
                 }
 
@@ -919,7 +919,7 @@ bool FileContentDisk::WriteToFile(wxFile& file)
 
                 if ( file.Write( &block->data[pos], (size_t)thisSize ) != thisSize )
                 {
-                    cbMessageBox( _("Error while writing data") );
+                    cbMessageBox( _("Error while writing data"), _("Write failure") );
                     return false;
                 }
 

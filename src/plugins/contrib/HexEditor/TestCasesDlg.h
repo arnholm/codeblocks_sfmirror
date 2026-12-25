@@ -28,6 +28,7 @@
 #include <wx/button.h>
 #include <wx/listbox.h>
 #include <wx/sizer.h>
+#include <wx/statbox.h>
 #include <wx/timer.h>
 //*)
 #include <wx/thread.h>

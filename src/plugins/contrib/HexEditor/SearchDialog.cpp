@@ -91,39 +91,39 @@ void SearchDialog::BuildContent(wxWindow* parent)
 	wxStaticBoxSizer* StaticBoxSizer1;
 	wxStdDialogButtonSizer* StdDialogButtonSizer1;
 
-	Create(parent, wxID_ANY, _("Search..."), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER, _T("wxID_ANY"));
+	Create(parent, wxID_ANY, _("Search..."), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER, "wxID_ANY");
 	BoxSizer1 = new wxBoxSizer(wxVERTICAL);
 	StaticBoxSizer1 = new wxStaticBoxSizer(wxVERTICAL, this, _("Search for"));
-	m_SearchValue = new wxComboBox(this, ID_COMBOBOX1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, _T("ID_COMBOBOX1"));
+	m_SearchValue = new wxComboBox(StaticBoxSizer1->GetStaticBox(), ID_COMBOBOX1, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, 0, 0, wxDefaultValidator, "ID_COMBOBOX1");
 	StaticBoxSizer1->Add(m_SearchValue, 1, wxTOP|wxLEFT|wxRIGHT|wxEXPAND, 5);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
-	m_SearchTypeString = new wxRadioButton(this, ID_RADIOBUTTON1, _("String"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_RADIOBUTTON1"));
+	m_SearchTypeString = new wxRadioButton(StaticBoxSizer1->GetStaticBox(), ID_RADIOBUTTON1, _("String"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_RADIOBUTTON1");
 	m_SearchTypeString->SetValue(true);
 	BoxSizer2->Add(m_SearchTypeString, 0, wxALL|wxEXPAND, 5);
-	m_SearchTypeHex = new wxRadioButton(this, ID_RADIOBUTTON2, _("Hex"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_RADIOBUTTON2"));
+	m_SearchTypeHex = new wxRadioButton(StaticBoxSizer1->GetStaticBox(), ID_RADIOBUTTON2, _("Hex"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_RADIOBUTTON2");
 	BoxSizer2->Add(m_SearchTypeHex, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5);
-	m_SearchTypeExpression = new wxRadioButton(this, ID_RADIOBUTTON3, _("Expression"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_RADIOBUTTON3"));
+	m_SearchTypeExpression = new wxRadioButton(StaticBoxSizer1->GetStaticBox(), ID_RADIOBUTTON3, _("Expression"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, "ID_RADIOBUTTON3");
 	BoxSizer2->Add(m_SearchTypeExpression, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer2->Add(13,8,1, wxALIGN_CENTER_VERTICAL, 5);
-	Button1 = new wxButton(this, ID_BUTTON1, _T("\?"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, _T("ID_BUTTON1"));
+	Button1 = new wxButton(StaticBoxSizer1->GetStaticBox(), ID_BUTTON1, "\?", wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT, wxDefaultValidator, "ID_BUTTON1");
 	BoxSizer2->Add(Button1, 0, wxRIGHT|wxALIGN_CENTER_VERTICAL, 5);
 	StaticBoxSizer1->Add(BoxSizer2, 0, wxEXPAND, 5);
 	BoxSizer1->Add(StaticBoxSizer1, 0, wxALL|wxEXPAND, 5);
 	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
 	wxString __wxRadioBoxChoices_1[2] =
 	{
-	  _("Current position"),
-	  _("Beginning")
+		_("Current position"),
+		_("Beginning")
 	};
-	m_StartFrom = new wxRadioBox(this, ID_RADIOBOX2, _("Start from"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_1, 1, wxRA_HORIZONTAL, wxDefaultValidator, _T("ID_RADIOBOX2"));
+	m_StartFrom = new wxRadioBox(this, ID_RADIOBOX2, _("Start from"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_1, 1, wxRA_HORIZONTAL, wxDefaultValidator, "ID_RADIOBOX2");
 	m_StartFrom->SetSelection(0);
 	BoxSizer3->Add(m_StartFrom, 1, wxALL|wxEXPAND, 5);
 	wxString __wxRadioBoxChoices_2[2] =
 	{
-	  _("Up"),
-	  _("Down")
+		_("Up"),
+		_("Down")
 	};
-	m_Direction = new wxRadioBox(this, ID_RADIOBOX1, _("Direction"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_2, 1, wxRA_HORIZONTAL, wxDefaultValidator, _T("ID_RADIOBOX1"));
+	m_Direction = new wxRadioBox(this, ID_RADIOBOX1, _("Direction"), wxDefaultPosition, wxDefaultSize, 2, __wxRadioBoxChoices_2, 1, wxRA_HORIZONTAL, wxDefaultValidator, "ID_RADIOBOX1");
 	m_Direction->SetSelection(1);
 	BoxSizer3->Add(m_Direction, 1, wxALL|wxEXPAND, 5);
 	BoxSizer1->Add(BoxSizer3, 0, wxTOP|wxEXPAND, 5);
@@ -131,6 +131,7 @@ void SearchDialog::BuildContent(wxWindow* parent)
 	StdDialogButtonSizer1->AddButton(new wxButton(this, wxID_OK, _("&Find")));
 	StdDialogButtonSizer1->AddButton(new wxButton(this, wxID_CANCEL, wxEmptyString));
 	StdDialogButtonSizer1->Realize();
+	dynamic_cast <wxButton *> (this->FindWindow(wxID_OK))->SetDefault();
 	BoxSizer1->Add(StdDialogButtonSizer1, 1, wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND, 5);
 	SetSizer(BoxSizer1);
 	BoxSizer1->SetSizeHints(this);
@@ -216,7 +217,7 @@ void SearchDialog::SearchAscii(const char* text)
 {
     if ( !*text )
     {
-        cbMessageBox( _("Search string is empty") );
+        cbMessageBox( _("Search string is empty"), _("Search failure") );
         return;
     }
     SearchBuffer( (const unsigned char*)text, strlen( text ) );
@@ -271,7 +272,7 @@ void SearchDialog::SearchHex( const wxChar* text )
 
     if ( buff.empty() )
     {
-        cbMessageBox( _("Search string is empty") );
+        cbMessageBox( _("Search string is empty"), _("Search failure") );
         return;
     }
 
@@ -472,7 +473,7 @@ void SearchDialog::SearchExpression(const wxString& expression)
     if ( !parser.Parse( expression, preprocessed ) )
     {
         int pos;
-        cbMessageBox( _("Invalid expression:\n" ) + parser.ParseErrorDesc(pos) );
+        cbMessageBox( _("Invalid expression:\n") + parser.ParseErrorDesc(pos), _("Invalid expression") );
         return;
     }
 
@@ -537,8 +538,7 @@ void SearchDialog::SearchExpression(const wxString& expression)
 
 void SearchDialog::NotFound()
 {
-    cbMessageBox( _( "Couldn't find requested data" ), _( "Search failure" ), wxOK, this );
-    EndModal( wxID_CANCEL );
+    cbMessageBox( _( "Couldn't find requested data" ), _("Search failure"), wxOK, this );
 }
 
 void SearchDialog::FoundAt(FileContentBase::OffsetT pos)
@@ -549,7 +549,7 @@ void SearchDialog::FoundAt(FileContentBase::OffsetT pos)
 
 void SearchDialog::ReadError()
 {
-    cbMessageBox( _( "Error occurred while searching for data.\nFile may be corrupted.\nPlease backup your data." ), _( "Search error" ), wxOK, this );
+    cbMessageBox( _("Error occurred while searching for data.\nFile may be corrupted.\nPlease backup your data."), _("Search error"), wxOK, this );
     EndModal( wxID_CANCEL );
 }
 
@@ -573,5 +573,5 @@ void SearchDialog::OnButton1Click(wxCommandEvent& /*event*/)
            "Search for expression:\n"
            "\tCan use same expression as in preview or calculator,\n"
            "\tgiven position is 'found' when expression at this\n"
-           "\tposition is equal to zero.\n" ) );
+           "\tposition is equal to zero.\n" ), _("Help"));
 }
