@@ -135,7 +135,7 @@
 																							<label>TAB size in spaces:</label>
 																						</object>
 																						<flag>wxALIGN_CENTER_VERTICAL</flag>
-																						<border>2</border>
+																						<border>4</border>
 																					</object>
 																					<object class="sizeritem">
 																						<object class="wxSpinCtrl" name="spnTabSize">
@@ -144,7 +144,7 @@
 																							<max>16</max>
 																						</object>
 																						<flag>wxLEFT|wxALIGN_TOP</flag>
-																						<border>16</border>
+																						<border>4</border>
 																					</object>
 																				</object>
 																				<flag>wxEXPAND</flag>
@@ -211,12 +211,10 @@
 																							</content>
 																						</object>
 																						<flag>wxLEFT|wxEXPAND</flag>
-																						<border>16</border>
-																						<option>1</option>
+																						<border>4</border>
 																					</object>
 																				</object>
 																				<flag>wxEXPAND</flag>
-																				<option>1</option>
 																			</object>
 																		</object>
 																		<flag>wxEXPAND</flag>
@@ -804,13 +802,13 @@
 													</object>
 												</object>
 											</object>
-                                                                                        <label>Encoding settings</label>
-                                                                                </object>
-                                                                        </object>
-                                                                        <flag>wxALL|wxEXPAND</flag>
-                                                                        <border>5</border>
-                                                                        <option>1</option>
-                                                                </object>
+											<label>Encoding settings</label>
+										</object>
+									</object>
+									<flag>wxALL|wxEXPAND</flag>
+									<border>5</border>
+									<option>1</option>
+								</object>
 							</object>
 						</object>
 						<label>General settings</label>
@@ -882,7 +880,7 @@
 													<item>Simple</item>
 												</content>
 											</object>
-											<flag>wxTOP|wxLEFT|wxRIGHT|wxALIGN_LEFT</flag>
+											<flag>wxTOP|wxLEFT|wxALIGN_LEFT</flag>
 											<border>4</border>
 											<option>1</option>
 										</object>
@@ -913,10 +911,10 @@
 												<value>0</value>
 												<min>1</min>
 												<max>20</max>
-												<size>50,-1</size>
+												<size>-1,-1</size>
 											</object>
-											<flag>wxLEFT|wxALIGN_CENTER_VERTICAL</flag>
-											<border>10</border>
+											<flag>wxLEFT|wxALIGN_TOP</flag>
+											<border>4</border>
 										</object>
 									</object>
 									<flag>wxTOP|wxLEFT|wxEXPAND</flag>
@@ -1200,15 +1198,15 @@
 											<object class="wxStaticText" name="ID_STATICTEXT7">
 												<label>Colour theme:</label>
 											</object>
-											<flag>wxTOP|wxALIGN_TOP</flag>
+											<flag>wxTOP|wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL</flag>
 											<border>4</border>
 										</object>
 										<object class="sizeritem">
 											<object class="wxBoxSizer">
 												<object class="sizeritem">
 													<object class="wxChoice" name="cmbThemes" />
-													<flag>wxEXPAND</flag>
-													<border>8</border>
+													<flag>wxLEFT|wxEXPAND</flag>
+													<border>4</border>
 													<option>1</option>
 												</object>
 												<object class="sizeritem">
@@ -1239,14 +1237,14 @@
 											<object class="wxStaticText" name="ID_STATICTEXT8">
 												<label>Syntax highlighting for:</label>
 											</object>
-											<flag>wxTOP|wxALIGN_TOP</flag>
+											<flag>wxTOP|wxALIGN_LEFT|wxALIGN_CENTER_VERTICAL</flag>
 											<border>4</border>
 										</object>
 										<object class="sizeritem">
 											<object class="wxBoxSizer">
 												<object class="sizeritem">
 													<object class="wxChoice" name="cmbLangs" />
-													<flag>wxRIGHT|wxALIGN_TOP</flag>
+													<flag>wxLEFT|wxEXPAND</flag>
 													<border>4</border>
 													<option>1</option>
 												</object>
@@ -1254,13 +1252,15 @@
 													<object class="wxButton" name="btnFilemasks">
 														<label>Filemasks...</label>
 													</object>
-													<flag>wxALIGN_TOP</flag>
+													<flag>wxLEFT|wxALIGN_TOP</flag>
+													<border>4</border>
 												</object>
 												<object class="sizeritem">
 													<object class="wxButton" name="btnKeywords">
 														<label>Keywords...</label>
 													</object>
-													<flag>wxALIGN_TOP</flag>
+													<flag>wxLEFT|wxALIGN_TOP</flag>
+													<border>4</border>
 												</object>
 											</object>
 											<flag>wxEXPAND</flag>
@@ -1281,6 +1281,7 @@
 												<style>wxLB_HSCROLL</style>
 											</object>
 											<flag>wxEXPAND</flag>
+											<border>4</border>
 											<option>1</option>
 										</object>
 										<object class="sizeritem">
@@ -1304,19 +1305,18 @@
 																				<colour>#000000</colour>
 																			</object>
 																			<flag>wxALIGN_CENTER_VERTICAL</flag>
-																			<border>5</border>
+																			<border>4</border>
 																		</object>
 																		<object class="sizeritem">
 																			<object class="wxButton" name="btnForeSetDefault">
 																				<label>Default</label>
-																				<style>wxBU_EXACTFIT</style>
 																			</object>
 																			<flag>wxLEFT|wxEXPAND</flag>
 																			<border>4</border>
 																		</object>
 																	</object>
 																	<flag>wxALIGN_LEFT</flag>
-																	<border>5</border>
+																	<border>4</border>
 																	<option>1</option>
 																</object>
 																<object class="sizeritem">
@@ -1333,19 +1333,18 @@
 																				<colour>#000000</colour>
 																			</object>
 																			<flag>wxALIGN_CENTER_VERTICAL</flag>
-																			<border>5</border>
+																			<border>4</border>
 																		</object>
 																		<object class="sizeritem">
 																			<object class="wxButton" name="btnBackSetDefault">
 																				<label>Default</label>
-																				<style>wxBU_EXACTFIT</style>
 																			</object>
 																			<flag>wxLEFT|wxEXPAND</flag>
 																			<border>4</border>
 																		</object>
 																	</object>
 																	<flag>wxALIGN_LEFT</flag>
-																	<border>5</border>
+																	<border>4</border>
 																	<option>1</option>
 																</object>
 															</object>
@@ -1382,7 +1381,8 @@
 															<border>4</border>
 														</object>
 													</object>
-													<flag>wxALIGN_LEFT</flag>
+													<flag>wxEXPAND</flag>
+													<border>4</border>
 												</object>
 												<object class="spacer">
 													<flag>wxEXPAND</flag>
@@ -1396,28 +1396,25 @@
 																<label>Reset defaults</label>
 															</object>
 															<flag>wxALIGN_TOP</flag>
-															<option>1</option>
+															<border>4</border>
 														</object>
 														<object class="sizeritem">
 															<object class="wxButton" name="btnColoursCopy">
 																<label>Copy</label>
 															</object>
-															<flag>wxALIGN_TOP</flag>
-															<border>5</border>
-															<option>1</option>
+															<flag>wxLEFT|wxALIGN_TOP</flag>
+															<border>4</border>
 														</object>
 														<object class="sizeritem">
 															<object class="wxButton" name="btnColoursCopyAll">
 																<label>Copy All</label>
 															</object>
-															<flag>wxALIGN_TOP</flag>
-															<border>5</border>
-															<option>1</option>
+															<flag>wxLEFT|wxALIGN_TOP</flag>
+															<border>4</border>
 														</object>
 													</object>
-													<flag>wxALIGN_LEFT</flag>
+													<flag>wxEXPAND</flag>
 													<border>4</border>
-													<option>1</option>
 												</object>
 											</object>
 											<flag>wxLEFT|wxEXPAND</flag>
