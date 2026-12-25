@@ -2929,7 +2929,7 @@ void ProjectManagerUI::OnRenameFile(cb_unused wxCommandEvent& event)
                 AnnoyingDialog dialog(_("Close warning"),
                                       _("The file must be closed before renaming, continue?"),
                                       wxART_QUESTION, AnnoyingDialog::YES_NO, AnnoyingDialog::rtYES,
-                                      _("&Close"), _("&Cancel"));
+                                      _("C&lose"), _("&Cancel"));
                 if ((dialog.ShowModal() != AnnoyingDialog::rtYES) || !editorManager->Close(ed))
                     return;
             }
