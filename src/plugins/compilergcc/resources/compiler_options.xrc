@@ -1163,7 +1163,6 @@
 														<object class="sizeritem">
 															<object class="wxStaticText" name="wxID_ANY">
 																<label>Number of processes for parallel builds (0=detect automatically):</label>
-																<fg>#000000</fg>
 															</object>
 															<flag>wxRIGHT|wxALIGN_CENTER_VERTICAL</flag>
 															<border>4</border>
