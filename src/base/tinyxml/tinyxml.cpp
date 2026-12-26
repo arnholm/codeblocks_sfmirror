@@ -39,11 +39,11 @@ bool TiXmlBase::condenseWhiteSpace = true;
 FILE* TiXmlFOpen( const char* filename, const char* mode )
 {
 	#if defined(_MSC_VER) && (_MSC_VER >= 1400 )
-		FILE* fp = 0;
+		FILE* fp = nullptr;
 		errno_t err = fopen_s( &fp, filename, mode );
 		if ( !err && fp )
 			return fp;
-		return 0;
+		return nullptr;
 	#else
 		return fopen( filename, mode );
 	#endif
@@ -140,7 +140,7 @@ TiXmlNode::TiXmlNode( NodeType _type ) : TiXmlBase()
 	firstChild = nullptr;
 	lastChild = nullptr;
 	prev = nullptr;
-	next = 0;
+	next = nullptr;
 }
 
 
@@ -229,7 +229,8 @@ TiXmlNode* TiXmlNode::InsertEndChild( const TiXmlNode& addThis )
 
 TiXmlNode* TiXmlNode::InsertBeforeChild( TiXmlNode* beforeThis, const TiXmlNode& addThis )
 {
-	if ( !beforeThis || beforeThis->parent != this ) {
+	if ( !beforeThis || beforeThis->parent != this )
+  {
 		return nullptr;
 	}
 	if ( addThis.Type() == TiXmlNode::TINYXML_DOCUMENT )
@@ -262,7 +263,8 @@ TiXmlNode* TiXmlNode::InsertBeforeChild( TiXmlNode* beforeThis, const TiXmlNode&
 
 TiXmlNode* TiXmlNode::InsertAfterChild( TiXmlNode* afterThis, const TiXmlNode& addThis )
 {
-	if ( !afterThis || afterThis->parent != this ) {
+	if ( !afterThis || afterThis->parent != this )
+  {
 		return nullptr;
 	}
 	if ( addThis.Type() == TiXmlNode::TINYXML_DOCUMENT )
@@ -301,7 +303,8 @@ TiXmlNode* TiXmlNode::ReplaceChild( TiXmlNode* replaceThis, const TiXmlNode& wit
 	if ( replaceThis->parent != this )
 		return nullptr;
 
-	if ( withThis.ToDocument() ) {
+	if ( withThis.ToDocument() )
+  {
 		// A document can never be a child.	Thanks to Noam.
 		TiXmlDocument* document = GetDocument();
 		if ( document )
@@ -334,9 +337,8 @@ TiXmlNode* TiXmlNode::ReplaceChild( TiXmlNode* replaceThis, const TiXmlNode& wit
 
 bool TiXmlNode::RemoveChild( TiXmlNode* removeThis )
 {
-	if ( !removeThis ) {
+	if ( !removeThis )
 		return false;
-	}
 
 	if ( removeThis->parent != this )
 	{
@@ -534,7 +536,7 @@ TiXmlElement::TiXmlElement (const char * _value)
 TiXmlElement::TiXmlElement( const std::string& _value )
 	: TiXmlNode( TiXmlNode::TINYXML_ELEMENT )
 {
-	firstChild = lastChild = 0;
+	firstChild = lastChild = nullptr;
 	value = _value;
 }
 #endif
@@ -589,7 +591,7 @@ const std::string* TiXmlElement::Attribute( const std::string& name ) const
 	const TiXmlAttribute* attrib = attributeSet.Find( name );
 	if ( attrib )
 		return &attrib->ValueStr();
-	return 0;
+	return nullptr;
 }
 #endif
 
@@ -599,11 +601,11 @@ const char* TiXmlElement::Attribute( const char* name, int* i ) const
 	const TiXmlAttribute* attrib = attributeSet.Find( name );
 	const char* result = nullptr;
 
-	if ( attrib ) {
+	if ( attrib )
+  {
 		result = attrib->Value();
-		if ( i ) {
+		if ( i )
 			attrib->QueryIntValue( i );
-		}
 	}
 	return result;
 }
@@ -615,11 +617,11 @@ const std::string* TiXmlElement::Attribute( const std::string& name, int* i ) co
 	const TiXmlAttribute* attrib = attributeSet.Find( name );
 	const std::string* result = nullptr;
 
-	if ( attrib ) {
+	if ( attrib )
+  {
 		result = &attrib->ValueStr();
-		if ( i ) {
+		if ( i )
 			attrib->QueryIntValue( i );
-		}
 	}
 	return result;
 }
@@ -631,11 +633,11 @@ const char* TiXmlElement::Attribute( const char* name, double* d ) const
 	const TiXmlAttribute* attrib = attributeSet.Find( name );
 	const char* result = nullptr;
 
-	if ( attrib ) {
+	if ( attrib )
+  {
 		result = attrib->Value();
-		if ( d ) {
+		if ( d )
 			attrib->QueryDoubleValue( d );
-		}
 	}
 	return result;
 }
@@ -645,13 +647,13 @@ const char* TiXmlElement::Attribute( const char* name, double* d ) const
 const std::string* TiXmlElement::Attribute( const std::string& name, double* d ) const
 {
 	const TiXmlAttribute* attrib = attributeSet.Find( name );
-	const std::string* result = 0;
+	const std::string* result = nullptr;
 
-	if ( attrib ) {
+	if ( attrib )
+  {
 		result = &attrib->ValueStr();
-		if ( d ) {
+		if ( d )
 			attrib->QueryDoubleValue( d );
-		}
 	}
 	return result;
 }
@@ -740,9 +742,8 @@ int TiXmlElement::QueryDoubleAttribute( const std::string& name, double* dval ) 
 void TiXmlElement::SetAttribute( const char * name, int val )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( name );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetIntValue( val );
-	}
 }
 
 
@@ -750,9 +751,8 @@ void TiXmlElement::SetAttribute( const char * name, int val )
 void TiXmlElement::SetAttribute( const std::string& name, int val )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( name );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetIntValue( val );
-	}
 }
 #endif
 
@@ -760,9 +760,8 @@ void TiXmlElement::SetAttribute( const std::string& name, int val )
 void TiXmlElement::SetDoubleAttribute( const char * name, double val )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( name );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetDoubleValue( val );
-	}
 }
 
 
@@ -770,9 +769,8 @@ void TiXmlElement::SetDoubleAttribute( const char * name, double val )
 void TiXmlElement::SetDoubleAttribute( const std::string& name, double val )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( name );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetDoubleValue( val );
-	}
 }
 #endif
 
@@ -780,9 +778,8 @@ void TiXmlElement::SetDoubleAttribute( const std::string& name, double val )
 void TiXmlElement::SetAttribute( const char * cname, const char * cvalue )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( cname );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetValue( cvalue );
-	}
 }
 
 
@@ -790,9 +787,8 @@ void TiXmlElement::SetAttribute( const char * cname, const char * cvalue )
 void TiXmlElement::SetAttribute( const std::string& _name, const std::string& _value )
 {
 	TiXmlAttribute* attrib = attributeSet.FindOrCreate( _name );
-	if ( attrib ) {
+	if ( attrib )
 		attrib->SetValue( _value );
-	}
 }
 #endif
 
@@ -801,9 +797,8 @@ void TiXmlElement::Print( FILE* cfile, int depth ) const
 {
 	int i;
 	assert( cfile );
-	for ( i=0; i<depth; i++ ) {
+	for ( i=0; i<depth; i++ )
 		fprintf( cfile, "    " );
-	}
 
 	fprintf( cfile, "<%s", value.c_str() );
 
@@ -836,15 +831,12 @@ void TiXmlElement::Print( FILE* cfile, int depth ) const
 		for ( node = firstChild; node; node=node->NextSibling() )
 		{
 			if ( !node->ToText() )
-			{
 				fprintf( cfile, "\n" );
-			}
 			node->Print( cfile, depth+1 );
 		}
 		fprintf( cfile, "\n" );
-		for( i=0; i<depth; ++i ) {
+		for( i=0; i<depth; ++i )
 			fprintf( cfile, "    " );
-		}
 		fprintf( cfile, "</%s>", value.c_str() );
 	}
 }
@@ -900,11 +892,11 @@ TiXmlNode* TiXmlElement::Clone() const
 const char* TiXmlElement::GetText() const
 {
 	const TiXmlNode* child = this->FirstChild();
-	if ( child ) {
+	if ( child )
+  {
 		const TiXmlText* childText = child->ToText();
-		if ( childText ) {
+		if ( childText )
 			return childText->Value();
-		}
 	}
 	return nullptr;
 }
@@ -1032,7 +1024,8 @@ bool TiXmlDocument::LoadFile( FILE* file, TiXmlEncoding encoding )
 	char* buf = new char[ length+1 ];
 	buf[0] = 0;
 
-	if ( fread( buf, length, 1, file ) != 1 ) {
+	if ( fread( buf, length, 1, file ) != 1 )
+  {
 		delete [] buf;
 		SetError( TIXML_ERROR_OPENING_FILE, nullptr, nullptr, TIXML_ENCODING_UNKNOWN );
 		return false;
@@ -1055,21 +1048,21 @@ bool TiXmlDocument::LoadFile( FILE* file, TiXmlEncoding encoding )
 	const char LF = 0x0a;
 
 	buf[length] = 0;
-	while( *p ) {
+	while( *p )
+  {
 		assert( p < (buf+length) );
 		assert( q <= (buf+length) );
 		assert( q <= p );
 
-		if ( *p == CR ) {
+		if ( *p == CR )
+    {
 			*q++ = LF;
 			p++;
-			if ( *p == LF ) {		// check for CR+LF (and skip LF)
+			if ( *p == LF ) // check for CR+LF (and skip LF)
 				p++;
-			}
 		}
-		else {
+		else
 			*q++ = *p++;
-		}
 	}
 	assert( q <= (buf+length) );
 	*q = 0;
@@ -1123,7 +1116,7 @@ void TiXmlDocument::CopyTo( TiXmlDocument* target ) const
 	target->errorLocation = errorLocation;
 	target->useMicrosoftBOM = useMicrosoftBOM;
 
-	TiXmlNode* node = 0;
+	TiXmlNode* node = nullptr;
 	for ( node = firstChild; node; node = node->NextSibling() )
 	{
 		target->LinkEndChild( node->Clone() );
@@ -1182,7 +1175,7 @@ TiXmlAttribute* TiXmlAttribute::Next()
 	// We are using knowledge of the sentinel. The sentinel
 	// have a value or name.
 	if ( next->value.empty() && next->name.empty() )
-		return 0;
+		return nullptr;
 	return next;
 }
 */
@@ -1202,7 +1195,7 @@ TiXmlAttribute* TiXmlAttribute::Previous()
 	// We are using knowledge of the sentinel. The sentinel
 	// have a value or name.
 	if ( prev->value.empty() && prev->name.empty() )
-		return 0;
+		return nullptr;
 	return prev;
 }
 */
@@ -1214,21 +1207,19 @@ void TiXmlAttribute::Print( FILE* cfile, int /*depth*/, TIXML_STRING* str ) cons
 	EncodeString( name, &n );
 	EncodeString( value, &v );
 
-	if (value.find ('\"') == TIXML_STRING::npos) {
-		if ( cfile ) {
+	if (value.find ('\"') == TIXML_STRING::npos)
+  {
+		if ( cfile )
 			fprintf (cfile, "%s=\"%s\"", n.c_str(), v.c_str() );
-		}
-		if ( str ) {
+		if ( str )
 			(*str) += n; (*str) += "=\""; (*str) += v; (*str) += "\"";
-		}
 	}
-	else {
-		if ( cfile ) {
+	else
+  {
+		if ( cfile )
 			fprintf (cfile, "%s='%s'", n.c_str(), v.c_str() );
-		}
-		if ( str ) {
+		if ( str )
 			(*str) += n; (*str) += "='"; (*str) += v; (*str) += "'";
-		}
 	}
 }
 
@@ -1336,9 +1327,8 @@ void TiXmlText::Print( FILE* cfile, int depth ) const
 	{
 		int i;
 		fprintf( cfile, "\n" );
-		for ( i=0; i<depth; i++ ) {
+		for ( i=0; i<depth; i++ )
 			fprintf( cfile, "    " );
-		}
 		fprintf( cfile, "<![CDATA[%s]]>\n", value.c_str() );	// unformatted output
 	}
 	else
@@ -1420,15 +1410,18 @@ void TiXmlDeclaration::Print( FILE* cfile, int /*depth*/, TIXML_STRING* str ) co
 	if ( cfile ) fprintf( cfile, "<?xml " );
 	if ( str )	 (*str) += "<?xml ";
 
-	if ( !version.empty() ) {
+	if ( !version.empty() )
+  {
 		if ( cfile ) fprintf (cfile, "version=\"%s\" ", version.c_str ());
 		if ( str ) { (*str) += "version=\""; (*str) += version; (*str) += "\" "; }
 	}
-	if ( !encoding.empty() ) {
+	if ( !encoding.empty() )
+  {
 		if ( cfile ) fprintf (cfile, "encoding=\"%s\" ", encoding.c_str ());
 		if ( str ) { (*str) += "encoding=\""; (*str) += encoding; (*str) += "\" "; }
 	}
-	if ( !standalone.empty() ) {
+	if ( !standalone.empty() )
+  {
 		if ( cfile ) fprintf (cfile, "standalone=\"%s\" ", standalone.c_str ());
 		if ( str ) { (*str) += "standalone=\""; (*str) += standalone; (*str) += "\" "; }
 	}
@@ -1553,13 +1546,14 @@ TiXmlAttribute* TiXmlAttributeSet::Find( const std::string& name ) const
 		if ( node->name == name )
 			return node;
 	}
-	return 0;
+	return nullptr;
 }
 
 TiXmlAttribute* TiXmlAttributeSet::FindOrCreate( const std::string& _name )
 {
 	TiXmlAttribute* attrib = Find( _name );
-	if ( !attrib ) {
+	if ( !attrib )
+  {
 		attrib = new TiXmlAttribute();
 		Add( attrib );
 		attrib->SetName( _name );
@@ -1583,7 +1577,8 @@ TiXmlAttribute* TiXmlAttributeSet::Find( const char* name ) const
 TiXmlAttribute* TiXmlAttributeSet::FindOrCreate( const char* _name )
 {
 	TiXmlAttribute* attrib = Find( _name );
-	if ( !attrib ) {
+	if ( !attrib )
+  {
 		attrib = new TiXmlAttribute();
 		Add( attrib );
 		attrib->SetName( _name );
