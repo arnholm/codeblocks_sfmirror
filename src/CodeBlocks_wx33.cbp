@@ -2199,6 +2199,12 @@
 		<Unit filename="plugins/scriptedwizard/resources/qt4/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>
+		<Unit filename="plugins/scriptedwizard/resources/sdl2/wizard.script">
+			<Option target="Scripted wizard" />
+		</Unit>
+		<Unit filename="plugins/scriptedwizard/resources/sdl3/wizard.script">
+			<Option target="Scripted wizard" />
+		</Unit>
 		<Unit filename="plugins/scriptedwizard/resources/sdl/wizard.script">
 			<Option target="Scripted wizard" />
 		</Unit>

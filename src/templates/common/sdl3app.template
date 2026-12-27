@@ -1,0 +1,10 @@
+<CodeBlocks_template_file>
+	<Template name="sdl3app" title="SDL3 Application" category="2D/3D Graphics" bitmap="sdl3.png">
+		<FileSet name="c++" title="Default">
+			<File source="sdl3-main.cpp" destination="main.cpp"/>
+		</FileSet>
+		<Option name="SDL3 Application">
+			<Project file="sdl3app.cbp"/>
+		</Option>
+	</Template>
+</CodeBlocks_template_file>

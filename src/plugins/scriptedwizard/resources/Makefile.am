@@ -31,6 +31,7 @@ SUBDIRS = arduino \
 	qt5 \
 	sdl \
 	sdl2 \
+	sdl3 \
 	sfml \
 	smartwin \
 	staticlib \

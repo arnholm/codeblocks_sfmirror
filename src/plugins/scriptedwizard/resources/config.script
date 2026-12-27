@@ -46,6 +46,7 @@ function RegisterWizards()
     RegisterWizard(wizProject,     _T("qt5"),          _("QT5 project"),           _("GUI"));
     RegisterWizard(wizProject,     _T("sdl"),          _("SDL project"),           _("2D/3D Graphics"));
     RegisterWizard(wizProject,     _T("sdl2"),         _("SDL2 project"),          _("2D/3D Graphics"));
+    RegisterWizard(wizProject,     _T("sdl3"),         _("SDL3 project"),          _("2D/3D Graphics"));
     RegisterWizard(wizProject,     _T("sfml"),         _("SFML project"),          _("2D/3D Graphics"));
     if (PLATFORM == PLATFORM_MSW)
         RegisterWizard(wizProject, _T("smartwin"),     _("SmartWin project"),      _("GUI"));
