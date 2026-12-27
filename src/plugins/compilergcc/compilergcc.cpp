@@ -171,6 +171,13 @@ namespace
     static const wxString strSLASH("/");
     static const wxString strSPACE(" ");
     static const wxString strQUOTE(platform::windows ? "\"" : "'");
+
+    wxString strQuoteIfNeeded(const wxString& str)
+    {
+        if ( NeedQuotes(str) && str.GetChar(0) != strQUOTE )
+            return strQUOTE + str + strQUOTE;
+        return str;
+    };
 }
 
 // menu IDS
@@ -1876,7 +1883,6 @@ void CompilerGCC::DoClearErrors()
 int CompilerGCC::RunSingleFile(const wxString& filename)
 {
     wxFileName fname(filename);
-
     if (fname.GetExt() == "script")
     {
         Manager::Get()->GetScriptingManager()->LoadScript(filename);
@@ -1885,27 +1891,32 @@ int CompilerGCC::RunSingleFile(const wxString& filename)
 
     m_CdRun = fname.GetPath();
     fname.SetExt(FileFilters::EXECUTABLE_EXT);
-    wxString exe_filename = fname.GetFullPath();
+
+    wxString cmd;
     wxString command;
+
+    wxString baseDir = ConfigManager::GetExecutableFolder();
+
+    wxString crunnStr = strQuoteIfNeeded(baseDir + strSLASH + strCONSOLE_RUNNER);
+    wxString execStr  = strQuoteIfNeeded(fname.GetFullPath());
 
     if (!platform::windows)
     {
         // for non-win platforms, use m_ConsoleTerm to run the console app
         wxString term = Manager::Get()->GetConfigManager("app")->Read("/console_terminal", DEFAULT_CONSOLE_TERM);
-        term.Replace("$TITLE", "'" + exe_filename + "'");
-        command << term << strSPACE;
+        term.Replace(_T("$TITLE"), execStr);
+        cmd << term << strSPACE;
     }
 
-    wxString baseDir = ConfigManager::GetExecutableFolder();
-    wxString crunnStr = strQUOTE + baseDir + strSLASH + strCONSOLE_RUNNER + strQUOTE;
     if ( wxFileExists(baseDir + strSLASH + strCONSOLE_RUNNER) )
         command << crunnStr << strSPACE;
+    command << execStr << strSPACE;
 
-    if (!command.Replace("$SCRIPT", exe_filename))
-        command << strQUOTE << exe_filename << strQUOTE; // if they didn't specify $SCRIPT, append:
+    if ( !cmd.Replace(_T("$SCRIPT"), command) )
+        cmd << command; // If $SCRIPT was not used, append
 
-    Manager::Get()->GetLogManager()->Log(_("Checking for existence: ") + exe_filename, m_PageIndex);
-    if ( !wxFileExists(exe_filename) )
+    Manager::Get()->GetLogManager()->Log(_("Checking for existence: ") + execStr, m_PageIndex);
+    if ( !wxFileExists(fname.GetFullPath()) )
     {
         int ret = cbMessageBox(_("It seems that this file has not been built yet.\n"
                                  "Do you want to build it now?"),
@@ -1927,8 +1938,8 @@ int CompilerGCC::RunSingleFile(const wxString& filename)
     }
 
     Manager::Get()->GetMacrosManager()->ReplaceEnvVars(m_CdRun);
-    Manager::Get()->GetLogManager()->Log(wxString::Format(_("Executing: '%s' (in '%s')"), command, m_CdRun), m_PageIndex);
-    m_CommandQueue.Add(new CompilerCommand(command, wxEmptyString, nullptr, nullptr, true));
+    Manager::Get()->GetLogManager()->Log(wxString::Format(_("Executing: '%s' (in '%s')"), cmd, m_CdRun), m_PageIndex);
+    m_CommandQueue.Add(new CompilerCommand(cmd, wxEmptyString, nullptr, nullptr, true));
     return 0;
 }
 
@@ -1985,9 +1996,8 @@ int CompilerGCC::Run(ProjectBuildTarget* target)
         return -1;
     }
     else
-    {
         target = m_pProject->GetBuildTarget(m_pProject->GetActiveBuildTarget());
-    }
+
     PrintBanner(baRun, m_pProject, target);
 
     DoPrepareQueue(false);
@@ -2001,7 +2011,6 @@ int CompilerGCC::Run(ProjectBuildTarget* target)
             return -1;
         }
     }
-//    DBGLOG("1) target=%s, m_RealTargetIndex=%d, m_TargetIndex=%d", target ? target->GetTitle().c_str() : "null", m_RealTargetIndex, m_TargetIndex);
 
     if (!target)
     {
@@ -2021,7 +2030,6 @@ int CompilerGCC::Run(ProjectBuildTarget* target)
         else
             target = DoAskForTarget();
     }
-//    DBGLOG("2) target=%s, m_RealTargetIndex=%d, m_TargetIndex=%d", target ? target->GetTitle().c_str() : "null", m_RealTargetIndex, m_TargetIndex);
 
     if (!target)
         return -1;
@@ -2044,24 +2052,13 @@ int CompilerGCC::Run(ProjectBuildTarget* target)
     m_CdRun = cd.GetFullPath();
     wxString baseDir = ConfigManager::GetExecutableFolder();
 
-    wxString titleStr = platform::windows
-                      ? strQUOTE + m_pProject->GetTitle() + strQUOTE
-                      : EscapeSpaces(m_pProject->GetTitle());
-    wxString dirStr = platform::windows
-                    ? strQUOTE + m_CdRun + strQUOTE
-                    : EscapeSpaces(m_CdRun);
-    wxString crunnStr = platform::windows
-                      ? strQUOTE + baseDir + strSLASH + strCONSOLE_RUNNER + strQUOTE
-                      : EscapeSpaces(baseDir + strSLASH + strCONSOLE_RUNNER);
-    wxString hostapStr = platform::windows
-                       ? strQUOTE + target->GetHostApplication() + strQUOTE
-                       : EscapeSpaces(target->GetHostApplication());
-    wxString execStr = platform::windows
-                     ? strQUOTE + f.GetFullPath() + strQUOTE
-                     : EscapeSpaces(f.GetFullPath());
+    wxString titleStr  = strQuoteIfNeeded(m_pProject->GetTitle());
+    wxString dirStr    = strQuoteIfNeeded(m_CdRun);
+    wxString crunnStr  = strQuoteIfNeeded(baseDir + strSLASH + strCONSOLE_RUNNER);
+    wxString hostapStr = strQuoteIfNeeded(target->GetHostApplication());
+    wxString execStr   = strQuoteIfNeeded(f.GetFullPath());
 
-    // for console projects, use helper app to wait for a key after
-    // execution ends...
+    // for console projects, use helper app to wait for a key after execution ends...
     if (target->GetTargetType() == ttConsoleOnly || target->GetRunHostApplicationInTerminal())
     {
         if (!platform::windows)

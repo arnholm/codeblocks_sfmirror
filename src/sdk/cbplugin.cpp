@@ -851,7 +851,8 @@ int cbDebuggerPlugin::RunNixConsole(wxString &consoleTty)
     cmd << term << " ";
 
     const wxString &sleepCommand = MakeSleepCommand();
-    cmd << sleepCommand;
+    if (!cmd.Replace(_T("$SCRIPT"), sleepCommand))
+        cmd << sleepCommand; // If $SCRIPT was not used, append
 
     Manager::Get()->GetMacrosManager()->ReplaceEnvVars(cmd);
 
