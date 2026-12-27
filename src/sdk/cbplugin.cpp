@@ -757,7 +757,7 @@ struct ConsoleInfo
 {
     ConsoleInfo(const wxString &path = wxEmptyString, int pid = -1) : ttyPath(path), sleepPID(pid) {}
 
-    bool IsValid() const { return !ttyPath.empty() && sleepPID > 0; }
+    bool IsValid() const { return !ttyPath.empty() && ttyPath != wxT("/dev/?") && sleepPID > 0; }
 
     wxString ttyPath;
     int sleepPID;
