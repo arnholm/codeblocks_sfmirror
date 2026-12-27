@@ -149,7 +149,7 @@ EnvironmentSettingsDlg::EnvironmentSettingsDlg(wxWindow* parent, wxAuiDockArt* a
             combo->Append("gnome-terminal --wait -t $TITLE -x ");
             combo->Append("konsole -e ");
             combo->Append("xfce4-terminal --disable-server -T $TITLE -x ");
-            combo->Append("terminology -M -T $TITLE -e ");
+            combo->Append("terminology -M -T $TITLE -e  \"$SCRIPT\"");
         }
         wxString terminal = cfg->Read("/console_terminal", DEFAULT_CONSOLE_TERM);
         if (!combo->SetStringSelection(terminal))
