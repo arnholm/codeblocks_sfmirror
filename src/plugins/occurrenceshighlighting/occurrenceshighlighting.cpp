@@ -354,6 +354,10 @@ void OccurrencesHighlighting::OnEditorHook(cbEditor* editor, wxScintillaEvent& e
 
 void OccurrencesHighlighting::OnEditorEvent(cb_unused CodeBlocksEvent& event)
 {
+    if (m_texts.empty())
+    {
+        return;
+    }
     m_pHighlighter->TextsChanged();
 }
 
