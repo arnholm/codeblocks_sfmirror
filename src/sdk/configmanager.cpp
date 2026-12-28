@@ -688,7 +688,7 @@ TiXmlElement* ConfigManager::AssertPath(wxString& path)
 {
     Collapse(path);
 
-    wxString illegal(" -:.\"\'$&()[]<>+#");
+    static const wxString illegal(" -:.\"\'$&()[]<>+#");
     size_t i = 0;
     while ((i = path.find_first_of(illegal, i)) != wxString::npos)
         path[i] = _T('_');
