@@ -28,6 +28,33 @@ enum Indicator : int {
     TextSelection
 };
 
+struct HighlighterConfig
+{
+    int  alpha;
+    int  borderAlpha;
+    bool overrideText;
+    bool caseSensitive;
+    bool wholeWord;
+    wxColour backgroundColour;
+    wxColour textColour;
+};
+
+static HighlighterConfig HighlighterGetConfig()
+{
+    HighlighterConfig highlighterConfig;
+    ConfigManager* cfg = Manager::Get()->GetConfigManager("editor");
+    highlighterConfig.alpha = cfg->ReadInt("/highlight_occurrence/alpha_permanently", 100);
+    highlighterConfig.borderAlpha = cfg->ReadInt("/highlight_occurrence/border_alpha_permanently", 255);
+    highlighterConfig.overrideText = cfg->ReadBool("/highlight_occurrence/override_text_permanently", false);
+    highlighterConfig.caseSensitive =  cfg->ReadBool("/highlight_occurrence/case_sensitive_permanently", true);
+    highlighterConfig.wholeWord = cfg->ReadBool("/highlight_occurrence/whole_word_permanently", true);
+
+    ColourManager *colourManager = Manager::Get()->GetColourManager();
+    highlighterConfig.backgroundColour = colourManager->GetColour("editor_highlight_occurrence_permanently");
+    highlighterConfig.textColour = colourManager->GetColour("editor_highlight_occurrence_permanently_text");
+    return highlighterConfig;
+}
+
 Highlighter::Highlighter(std::set<wxString> &texts):
     m_Texts(texts),
     m_AlreadyChecked(false),
@@ -74,7 +101,7 @@ void Highlighter::Call(cbEditor* ctrl, wxScintillaEvent &event)
 
 void Highlighter::OnEditorUpdateUI(cbEditor* ctrl)
 {
-    DoSetIndications(ctrl);
+    DoSetIndications(ctrl, HighlighterGetConfig());
 }
 
 void Highlighter::OnEditorChangeTextRange(cbEditor* ctrl, int start, int end)
@@ -119,6 +146,7 @@ void Highlighter::TextsChanged()
     EditorManager *edmgr = Manager::Get()->GetEditorManager();
     if(!edmgr)
         return;
+    HighlighterConfig config = HighlighterGetConfig();
     for ( int index = 0 ; index < edmgr->GetEditorsCount() ; ++index )
     {
         cbEditor *ed = edmgr->GetBuiltinEditor(index);
@@ -126,7 +154,7 @@ void Highlighter::TextsChanged()
         {
             m_AlreadyChecked = false;
             m_OldCtrl = NULL;
-            DoSetIndications(ed);
+            DoSetIndications(ed, config);
         }
     }
 }
@@ -158,7 +186,7 @@ static void SetupTextIndicator(cbStyledTextCtrl *control, int indicator, const w
     control->IndicatorSetUnder(indicator, false);
 }
 
-void Highlighter::DoSetIndications(cbEditor* ctrl)
+void Highlighter::DoSetIndications(cbEditor* ctrl, const HighlighterConfig& config)
 {
     cbStyledTextCtrl *stc = ctrl->GetLeftSplitViewControl();
     //Returns a pointer to the left (or top) split-view cbStyledTextCtrl. This function always returns a valid pointer.
@@ -185,35 +213,25 @@ void Highlighter::DoSetIndications(cbEditor* ctrl)
 
     //if(stc->SelectionIsRectangle() || (stcr && stcr->SelectionIsRectangle())) return;
 
-    ConfigManager* cfg = Manager::Get()->GetConfigManager("editor");// /highlight_occurrence"));
-
-    const int alpha = cfg->ReadInt("/highlight_occurrence/alpha_permanently", 100);
-    const int borderAlpha = cfg->ReadInt("/highlight_occurrence/border_alpha_permanently", 255);
-    const bool overrideText = cfg->ReadBool("/highlight_occurrence/override_text_permanently", false);
-
     if (m_OldCtrl != ctrl)
     {
-        ColourManager *colourManager = Manager::Get()->GetColourManager();
-        const wxColour background = colourManager->GetColour("editor_highlight_occurrence_permanently");
-        const wxColour text = colourManager->GetColour("editor_highlight_occurrence_permanently_text");
-
-        SetupIndicator(stc, Indicator::Background, background, alpha, borderAlpha, overrideText);
-        SetupTextIndicator(stc, Indicator::TextBackground, text);
+        SetupIndicator(stc, Indicator::Background, config.backgroundColour, config.alpha, config.borderAlpha, config.overrideText);
+        SetupTextIndicator(stc, Indicator::TextBackground, config.textColour);
 
         if (stcr)
         {
-            SetupIndicator(stcr, Indicator::Background, background, alpha, borderAlpha, overrideText);
-            SetupTextIndicator(stcr, Indicator::TextBackground, text);
+            SetupIndicator(stcr, Indicator::Background, config.backgroundColour, config.alpha, config.borderAlpha, config.overrideText);
+            SetupTextIndicator(stcr, Indicator::TextBackground, config.textColour);
         }
     }
 
     m_OldCtrl = ctrl;
 
     int flag = 0;
-    if (cfg->ReadBool("/highlight_occurrence/case_sensitive_permanently", true))
+    if (config.caseSensitive)
         flag |= wxSCI_FIND_MATCHCASE;
 
-    if (cfg->ReadBool("/highlight_occurrence/whole_word_permanently", true))
+    if (config.wholeWord)
         flag |= wxSCI_FIND_WHOLEWORD;
 
     for (int i = 0; i < (int)m_InvalidatedRangesStart.GetCount(); i++)
@@ -250,7 +268,7 @@ void Highlighter::DoSetIndications(cbEditor* ctrl)
                     pos != wxSCI_INVALID_POSITION ;
                     pos = stc->FindText(pos+=text.Len(), endpos, text, flag, &endPos) )
                 {
-                    if (overrideText)
+                    if (config.overrideText)
                     {
                         stc->SetIndicatorCurrent(Indicator::Background);
                         stc->IndicatorFillRange(pos, endPos - pos);

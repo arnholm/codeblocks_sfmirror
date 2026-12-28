@@ -33,7 +33,7 @@ class Highlighter
 
         void ClearAllIndications(cbStyledTextCtrl* stc)const;
         void ClearAllIndications()const;
-        void DoSetIndications(cbEditor* ctrl);
+        void DoSetIndications(cbEditor* ctrl, const struct HighlighterConfig& config);
         void OnEditorChangeTextRange(cbEditor* ctrl, int start, int end);
         void HighlightOccurrencesOfSelection(cbEditor* ctrl);
 
