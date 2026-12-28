@@ -42,7 +42,7 @@ Highlighter::~Highlighter()
     ClearAllIndications();
 }
 
-void Highlighter::Call(cbEditor* ctrl, wxScintillaEvent &event) const
+void Highlighter::Call(cbEditor* ctrl, wxScintillaEvent &event)
 {
     // return if this event is not fired from the active editor (is it possible that an editor which is not active fires an event?)
     if ( Manager::Get()->GetEditorManager()->GetActiveEditor() != ctrl  ) return;
@@ -72,12 +72,12 @@ void Highlighter::Call(cbEditor* ctrl, wxScintillaEvent &event) const
 
 }
 
-void Highlighter::OnEditorUpdateUI(cbEditor* ctrl) const
+void Highlighter::OnEditorUpdateUI(cbEditor* ctrl)
 {
     DoSetIndications(ctrl);
 }
 
-void Highlighter::OnEditorChangeTextRange(cbEditor* ctrl, int start, int end)const
+void Highlighter::OnEditorChangeTextRange(cbEditor* ctrl, int start, int end)
 {
     //if ( !m_doChecks ) return;
     if ( m_AlreadyChecked && m_OldCtrl == ctrl )
@@ -114,12 +114,11 @@ void Highlighter::OnEditorChangeTextRange(cbEditor* ctrl, int start, int end)con
     }
 }
 
-void Highlighter::TextsChanged()const
+void Highlighter::TextsChanged()
 {
     EditorManager *edmgr = Manager::Get()->GetEditorManager();
     if(!edmgr)
         return;
-
     for ( int index = 0 ; index < edmgr->GetEditorsCount() ; ++index )
     {
         cbEditor *ed = edmgr->GetBuiltinEditor(index);
@@ -159,7 +158,7 @@ static void SetupTextIndicator(cbStyledTextCtrl *control, int indicator, const w
     control->IndicatorSetUnder(indicator, false);
 }
 
-void Highlighter::DoSetIndications(cbEditor* ctrl)const
+void Highlighter::DoSetIndications(cbEditor* ctrl)
 {
     cbStyledTextCtrl *stc = ctrl->GetLeftSplitViewControl();
     //Returns a pointer to the left (or top) split-view cbStyledTextCtrl. This function always returns a valid pointer.
@@ -291,7 +290,7 @@ void Highlighter::ClearAllIndications()const
     }
 }
 
-void Highlighter::HighlightOccurrencesOfSelection(cbEditor* ctrl)const
+void Highlighter::HighlightOccurrencesOfSelection(cbEditor* ctrl)
 {
     // chosen a high value for indicator, hoping not to interfere with the indicators used by some lexers
     // if they get updated from deprecated oldstyle indicators somedays.

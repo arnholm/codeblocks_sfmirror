@@ -24,26 +24,26 @@ class Highlighter
     public:
         Highlighter(std::set<wxString> &texts);
         virtual ~Highlighter();
-        void Call(cbEditor*, wxScintillaEvent&) const;
+        void Call(cbEditor*, wxScintillaEvent&);
 
-        void TextsChanged() const;
+        void TextsChanged();
 
     private:
-        void OnEditorUpdateUI(cbEditor *ctrl) const;
+        void OnEditorUpdateUI(cbEditor *ctrl);
 
         void ClearAllIndications(cbStyledTextCtrl* stc)const;
         void ClearAllIndications()const;
-        void DoSetIndications(cbEditor* ctrl)const;
-        void OnEditorChangeTextRange(cbEditor* ctrl, int start, int end)const;
-        void HighlightOccurrencesOfSelection(cbEditor* ctrl)const;
+        void DoSetIndications(cbEditor* ctrl);
+        void OnEditorChangeTextRange(cbEditor* ctrl, int start, int end);
+        void HighlightOccurrencesOfSelection(cbEditor* ctrl);
 
         std::set<wxString>&           m_Texts;
-        mutable bool                  m_AlreadyChecked;
-        mutable cbEditor*             m_OldCtrl;
-        mutable wxArrayInt            m_InvalidatedRangesStart;
-        mutable wxArrayInt            m_InvalidatedRangesEnd;
-        mutable std::pair<long, long> m_HighlightSelectedOccurencesLastPos;
-        mutable cbStyledTextCtrl*     m_OldHighlightSelectionCtrl;
+        bool                  m_AlreadyChecked;
+        cbEditor*             m_OldCtrl;
+        wxArrayInt            m_InvalidatedRangesStart;
+        wxArrayInt            m_InvalidatedRangesEnd;
+        std::pair<long, long> m_HighlightSelectedOccurencesLastPos;
+        cbStyledTextCtrl*     m_OldHighlightSelectionCtrl;
 };
 
 #endif // HIGHLIGHTER_H
