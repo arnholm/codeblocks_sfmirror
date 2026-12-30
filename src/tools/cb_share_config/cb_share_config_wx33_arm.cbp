@@ -15,6 +15,7 @@
 				<Compiler>
 					<Add option="$(#CB_RELEASE_TYPE)" />
 					<Add option="$(#CB_CPP_STD)" />
+					<Add directory="." />
 				</Compiler>
 			</Target>
 			<Environment>
@@ -27,16 +28,17 @@
 			<Add alias="All" targets="default;" />
 		</VirtualTargets>
 		<Compiler>
+			<Add option="-Wall" />
 			<Add option="-pipe" />
-			<Add option="-m64" />
 			<Add option="-fmessage-length=0" />
 			<Add option="-fexceptions" />
 			<Add option="-DUSE_PCH" />
 			<Add option="-D__GNUWIN32__" />
-			<Add option="-D__WXMSW__" />
 			<Add option="-DHAVE_W32API_H" />
-			<Add option="-DwxUSE_UNICODE" />
+			<Add option="-D__WXMSW__" />
 			<Add option="-DWXUSINGDLL" />
+			<Add option="-DwxUSE_UNICODE" />
+			<Add option="-DcbDEBUG" />
 			<Add option="-D_WIN64" />
 			<Add option="$(#CB_RELEASE_TYPE)" />
 			<Add option="$(#CB_CPP_STD)" />
@@ -49,13 +51,15 @@
 			<Add directory="$(#wx33_arm.include)" />
 		</ResourceCompiler>
 		<Linker>
-			<Add option="-mthreads" />
 			<Add library="txml" />
 			<Add library="wxmsw$(WX_VERSION)$(WX_SUFFIX)" />
 			<Add directory="$(#wx33_arm.lib)/clang_x64_dll_mono" />
 			<Add directory="../../devel33_arm" />
 		</Linker>
 		<Unit filename="app.cpp" />
+		<Unit filename="resource.rc">
+			<Option compilerVar="WINDRES" />
+		</Unit>
 		<Unit filename="app.h" />
 		<Unit filename="mainframe.cpp" />
 		<Unit filename="mainframe.h" />
