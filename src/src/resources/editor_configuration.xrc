@@ -1262,6 +1262,13 @@
 													<flag>wxLEFT|wxALIGN_TOP</flag>
 													<border>4</border>
 												</object>
+												<object class="sizeritem">
+													<object class="wxButton" name="btnIdentifiers">
+														<label>Identifiers...</label>
+													</object>
+													<flag>wxLEFT|wxALIGN_TOP</flag>
+													<border>4</border>
+												</object>
 											</object>
 											<flag>wxEXPAND</flag>
 										</object>
@@ -1509,6 +1516,77 @@
 				</object>
 				<flag>wxALL|wxEXPAND</flag>
 				<border>4</border>
+			</object>
+		</object>
+	</object>
+	<object class="wxScrollingDialog" name="dlgEditSemanticIdentifiers">
+		<title>Semantic identifiers</title>
+		<centered>1</centered>
+		<style>wxCAPTION|wxRESIZE_BORDER</style>
+		<object class="wxBoxSizer">
+			<orient>wxVERTICAL</orient>
+			<object class="sizeritem">
+				<object class="wxBoxSizer">
+					<object class="sizeritem">
+						<object class="wxStaticText" name="ID_STATICTEXT_IDKIND">
+							<label>Kind:</label>
+						</object>
+						<flag>wxALIGN_CENTER_VERTICAL</flag>
+						<border>5</border>
+					</object>
+					<object class="sizeritem">
+						<object class="wxChoice" name="cmbIdentifierKind">
+							<content>
+								<item>Classes</item>
+								<item>Methods</item>
+								<item>Variables</item>
+							</content>
+						</object>
+						<flag>wxLEFT|wxALIGN_TOP</flag>
+						<border>8</border>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>8</border>
+			</object>
+			<object class="sizeritem">
+				<object class="wxStaticText" name="txtDescription">
+					<label>Class identifiers:</label>
+				</object>
+				<flag>wxLEFT|wxRIGHT|wxALIGN_LEFT</flag>
+				<border>8</border>
+			</object>
+			<object class="sizeritem">
+				<object class="wxTextCtrl" name="txtIdentifiers">
+					<size>360,192</size>
+					<style>wxTE_MULTILINE|wxHSCROLL</style>
+				</object>
+				<flag>wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND</flag>
+				<border>8</border>
+				<option>1</option>
+			</object>
+			<object class="sizeritem">
+				<object class="wxStaticText" name="ID_STATICTEXT_IDHELP">
+					<label>Separate identifiers with spaces or line breaks.</label>
+				</object>
+				<flag>wxBOTTOM|wxLEFT|wxRIGHT|wxEXPAND</flag>
+				<border>8</border>
+			</object>
+			<object class="sizeritem">
+				<object class="wxStdDialogButtonSizer">
+					<object class="button">
+						<object class="wxButton" name="wxID_OK">
+							<label></label>
+						</object>
+					</object>
+					<object class="button">
+						<object class="wxButton" name="wxID_CANCEL">
+							<label></label>
+						</object>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>5</border>
 			</object>
 		</object>
 	</object>

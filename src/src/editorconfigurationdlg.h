@@ -10,12 +10,48 @@
 #include "scrollingdialog.h"
 #include <wx/arrstr.h>
 #include <wx/clrpicker.h>
+#include <wx/string.h>
 #include "settings.h"
 
 // forward decls
 class cbStyledTextCtrl;
 class EditorColourSet;
+class wxChoice;
 class wxListbookEvent;
+class wxTextCtrl;
+
+/** Small dialog used to edit the per-language semantic identifier lists.
+  * It works on the EditorColourSet instance owned by EditorConfigurationDlg,
+  * so changes are saved with the colour theme when the main dialog is closed.
+  */
+class EditIdentifiersDlg : public wxScrollingDialog
+{
+    public:
+        EditIdentifiersDlg(wxWindow* parent, EditorColourSet* theme, HighlightLanguage lang);
+        ~EditIdentifiersDlg();
+
+    protected:
+        void OnKindChange(wxCommandEvent& event);
+        void OnExit(wxCommandEvent& event);
+        void OnCancel(wxCommandEvent& event);
+
+    private:
+        void SaveCurrent();
+        void UpdateDlg();
+
+        wxChoice* m_KindChoice;
+        wxTextCtrl* m_IdentifiersText;
+
+        // Local copy of the three lists. The theme is only modified on OK,
+        // so Cancel cannot leave unsaved changes behind.
+        wxString m_Lists[3];
+
+        EditorColourSet* m_pTheme;
+        HighlightLanguage m_Lang;
+        int m_LastCategory;
+
+        DECLARE_EVENT_TABLE()
+};
 
 class EditorConfigurationDlg : public wxScrollingDialog
 {
@@ -39,6 +75,7 @@ class EditorConfigurationDlg : public wxScrollingDialog
         void OnColoursCopyAllFrom(wxCommandEvent& event);
         void OnMenuColoursCopyAllFrom(wxCommandEvent &event);
         void OnEditKeywords(wxCommandEvent& event);
+        void OnEditIdentifiers(wxCommandEvent& event);
         void OnEditFilemasks(wxCommandEvent& event);
         void OnChangeLang(wxCommandEvent& event);
         void OnChangeDefCodeFileType(wxCommandEvent& event);

@@ -25,7 +25,7 @@
 #include <map>
 #include <unordered_map>
 #include <vector>
-//#include <set> //clangd: header not used directly
+#include <set> // used by the semantic-highlighting helpers
 
 class cbEditor;
 class wxScintillaEvent;
@@ -317,8 +317,20 @@ private:
      */
     void DoParseOpenedProjectAndActiveEditor();
 
-    /** highlight member variables */
-    void UpdateEditorSyntax(cbEditor* ed = nullptr);
+    /** highlight semantic identifiers (classes, methods and variables).
+      * \p globalClasses/\p globalMethods may be precomputed once per parse by
+      * CollectGlobalSemanticNames(); when null they are collected locally.
+      */
+    void UpdateEditorSyntax(cbEditor* ed = nullptr,
+                            const std::set<wxString>* globalClasses = nullptr,
+                            const std::set<wxString>* globalMethods = nullptr);
+
+    /** Collect class and method names from the whole token tree once.
+      * The caller must not hold s_TokenTreeMutex. Returns false when no
+      * parser/tree is available, so callers can fall back to the local scan.
+      */
+    bool CollectGlobalSemanticNames(std::set<wxString>& classes,
+                                    std::set<wxString>& methods);
 
     /** delayed for toolbar update */
     void OnToolbarTimer(wxTimerEvent& event);

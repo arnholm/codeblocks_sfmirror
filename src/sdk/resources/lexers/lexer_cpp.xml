@@ -84,6 +84,29 @@
                         index="83"
                         fg="190,137,190"
                         bold="1"/>
+                <!-- Sub-styles of SCE_C_IDENTIFIER (128..130) used for semantic
+                     token names. The +0x40 variants colour the same tokens in
+                     inactive preprocessor blocks. -->
+                <Style name="Semantic class"
+                        index="128"
+                        fg="0,120,191"
+                        bold="1"/>
+                <Style name="Semantic method"
+                        index="129"
+                        fg="0,128,128"
+                        bold="1"/>
+                <Style name="Semantic variable"
+                        index="130"
+                        fg="128,64,0"/>
+                <Style name="Semantic class (inactive)"
+                        index="192"
+                        fg="140,176,197"/>
+                <Style name="Semantic method (inactive)"
+                        index="193"
+                        fg="140,180,180"/>
+                <Style name="Semantic variable (inactive)"
+                        index="194"
+                        fg="180,160,140"/>
                 <Style name="String"
                         index="6,12,20"
                         fg="0,0,255"/>

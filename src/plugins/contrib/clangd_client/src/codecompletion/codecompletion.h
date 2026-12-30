@@ -335,8 +335,13 @@ private:
      */
     void DoParseOpenedProjectAndActiveEditor(wxTimerEvent& event);
 
-    /** highlight member variables */
+    /** highlight semantic identifiers (classes, methods and variables). */
     void UpdateEditorSyntax(cbEditor* ed = NULL);
+
+    /** Idle-callback entry point: resolve the editor by filename so a closed
+      * tab can never leave a dangling cbEditor* in the callback queue.
+      */
+    void UpdateEditorSyntaxForFile(wxString filename);
 
     /** delayed for toolbar update */
     void OnToolbarTimer(wxTimerEvent& event);

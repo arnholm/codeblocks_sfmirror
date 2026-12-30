@@ -61,6 +61,14 @@ struct OptionSet
     wxString m_Langs;
     OptionColours m_Colours;
     wxString m_Keywords[wxSCI_KEYWORDSET_MAX + 1]; // wxSCI_KEYWORDSET_MAX+1 keyword sets
+
+    /** Identifier lists for the semantic sub-styles of the C/C++ lexer.
+      * Index 0 = classes, 1 = methods, 2 = variables. Keyword sets 3 and 4
+      * are deliberately left untouched because CC and CollectDefines use them.
+      */
+    wxString m_SemanticIdentifiers[3];
+    wxString m_originalSemanticIdentifiers[3];
+
     wxArrayString m_FileMasks;
     int m_Lexers;
     wxString m_SampleCode;
@@ -118,6 +126,14 @@ class DLLIMPORT EditorColourSet
 
         wxString& GetKeywords(HighlightLanguage lang, int idx);
         void SetKeywords(HighlightLanguage lang, int idx, const wxString& keywords);
+
+        /** Semantic identifier lists. \p category is 0 (classes), 1 (methods)
+          * or 2 (variables); out-of-range values are clamped to 0.
+          */
+        const wxString& GetSemanticIdentifier(HighlightLanguage lang, int category);
+        void SetSemanticIdentifier(HighlightLanguage lang, int category, const wxString& identifiers);
+        void SetSemanticIdentifiers(HighlightLanguage lang, const wxString& classes,
+                                    const wxString& methods, const wxString& variables);
 
         const wxArrayString& GetFileMasks(HighlightLanguage lang);
         void SetFileMasks(HighlightLanguage lang, const wxString& masks,

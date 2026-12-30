@@ -24,6 +24,7 @@
     #include <wx/spinctrl.h>
     #include <wx/stattext.h>
     #include <wx/textdlg.h>
+    #include <wx/textctrl.h>
     #include <wx/xrc/xmlres.h>
 
     #include "manager.h"
@@ -66,6 +67,7 @@ const FileType IdxToFileType[] = { ftSource, ftHeader };
 BEGIN_EVENT_TABLE(EditorConfigurationDlg, wxScrollingDialog)
     EVT_BUTTON(XRCID("btnChooseEditorFont"),           EditorConfigurationDlg::OnChooseFont)
     EVT_BUTTON(XRCID("btnKeywords"),                   EditorConfigurationDlg::OnEditKeywords)
+    EVT_BUTTON(XRCID("btnIdentifiers"),                EditorConfigurationDlg::OnEditIdentifiers)
     EVT_BUTTON(XRCID("btnFilemasks"),                  EditorConfigurationDlg::OnEditFilemasks)
     EVT_BUTTON(XRCID("btnColoursReset"),               EditorConfigurationDlg::OnColoursReset)
     EVT_BUTTON(XRCID("btnColoursCopy"),                EditorConfigurationDlg::OnColoursCopyFrom)
@@ -95,6 +97,97 @@ BEGIN_EVENT_TABLE(EditorConfigurationDlg, wxScrollingDialog)
 
     EVT_UPDATE_UI(XRCID("cmbFontQuality"),             EditorConfigurationDlg::OnUpdateUIFontQuality)
 END_EVENT_TABLE()
+
+BEGIN_EVENT_TABLE(EditIdentifiersDlg, wxScrollingDialog)
+    EVT_CHOICE(XRCID("cmbIdentifierKind"), EditIdentifiersDlg::OnKindChange)
+    EVT_BUTTON(wxID_OK,                    EditIdentifiersDlg::OnExit)
+    EVT_BUTTON(wxID_CANCEL,                EditIdentifiersDlg::OnCancel)
+END_EVENT_TABLE()
+
+EditIdentifiersDlg::EditIdentifiersDlg(wxWindow* parent, EditorColourSet* theme,
+                                       HighlightLanguage lang)
+    : m_KindChoice(nullptr),
+      m_IdentifiersText(nullptr),
+      m_pTheme(theme),
+      m_Lang(lang),
+      m_LastCategory(0)
+{
+    wxXmlResource::Get()->LoadObject(this, parent, "dlgEditSemanticIdentifiers", "wxScrollingDialog");
+    XRCCTRL(*this, "wxID_OK", wxButton)->SetDefault();
+
+    m_KindChoice      = XRCCTRL(*this, "cmbIdentifierKind", wxChoice);
+    m_IdentifiersText = XRCCTRL(*this, "txtIdentifiers",    wxTextCtrl);
+
+    if (m_pTheme && m_Lang != HL_NONE)
+    {
+        for (int i = 0; i < 3; ++i)
+            m_Lists[i] = m_pTheme->GetSemanticIdentifier(m_Lang, i);
+    }
+
+    m_KindChoice->SetSelection(0);
+    UpdateDlg();
+}
+
+EditIdentifiersDlg::~EditIdentifiersDlg()
+{
+    // dtor
+}
+
+void EditIdentifiersDlg::OnKindChange(wxCommandEvent& event)
+{
+    SaveCurrent();
+
+    const int category = event.GetSelection();
+    if (category < 0 || category > 2)
+        return;
+
+    m_LastCategory = category;
+    UpdateDlg();
+}
+
+void EditIdentifiersDlg::OnExit(wxCommandEvent& event)
+{
+    SaveCurrent();
+    // Commit only on OK. Cancel leaves the theme untouched.
+    if (m_pTheme && m_Lang != HL_NONE)
+        m_pTheme->SetSemanticIdentifiers(m_Lang, m_Lists[0], m_Lists[1], m_Lists[2]);
+    event.Skip();
+}
+
+void EditIdentifiersDlg::OnCancel(wxCommandEvent& event)
+{
+    // Discard the local lists; the theme was never modified.
+    event.Skip();
+}
+
+void EditIdentifiersDlg::SaveCurrent()
+{
+    if (m_IdentifiersText && m_IdentifiersText->IsModified())
+    {
+        m_Lists[m_LastCategory] = m_IdentifiersText->GetValue();
+        m_IdentifiersText->DiscardEdits();
+    }
+}
+
+void EditIdentifiersDlg::UpdateDlg()
+{
+    if (!m_pTheme || !m_IdentifiersText)
+        return;
+
+    if (m_LastCategory < 0 || m_LastCategory > 2)
+        m_LastCategory = 0;
+
+    static const wxString descriptions[] =
+    {
+        _("Class identifiers:"),
+        _("Method identifiers:"),
+        _("Variable identifiers:")
+    };
+
+    XRCCTRL(*this, "txtDescription", wxStaticText)->SetLabel(descriptions[m_LastCategory]);
+    m_IdentifiersText->SetValue(m_Lists[m_LastCategory]);
+    m_IdentifiersText->DiscardEdits();
+}
 
 EditorConfigurationDlg::EditorConfigurationDlg(wxWindow* parent)
     : m_TextColourControl(nullptr),
@@ -697,6 +790,7 @@ void EditorConfigurationDlg::ChangeTheme()
         m_Theme = new EditorColourSet(key);
 
     XRCCTRL(*this, "btnKeywords", wxButton)->Enable(m_Theme);
+    XRCCTRL(*this, "btnIdentifiers", wxButton)->Enable(m_Theme);
     XRCCTRL(*this, "btnFilemasks", wxButton)->Enable(m_Theme);
 
     wxChoice* cmbLangs = XRCCTRL(*this, "cmbLangs", wxChoice);
@@ -825,6 +919,20 @@ void EditorConfigurationDlg::OnEditKeywords(cb_unused wxCommandEvent& event)
         EditKeywordsDlg dlg(nullptr, m_Theme, m_Lang, descriptions);
         PlaceWindow(&dlg);
         dlg.ShowModal();
+    }
+}
+
+void EditorConfigurationDlg::OnEditIdentifiers(cb_unused wxCommandEvent& event)
+{
+    if (!m_Theme || m_Lang == HL_NONE)
+        return;
+
+    EditIdentifiersDlg dlg(this, m_Theme, m_Lang);
+    PlaceWindow(&dlg);
+    if (dlg.ShowModal() == wxID_OK)
+    {
+        ApplyColours();
+        m_ThemeModified = true;
     }
 }
 

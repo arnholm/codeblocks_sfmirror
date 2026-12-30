@@ -30,6 +30,7 @@
 
 #include "editorcolourset.h"
 #include "editorlexerloader.h"
+#include "editor_utils.h"
 #include "filefilters.h"
 
 EditorColourSet::EditorColourSet(const wxString& setName)
@@ -59,6 +60,11 @@ EditorColourSet::EditorColourSet(const EditorColourSet& other) :// copy ctor
         {
             mset.m_Keywords[i] = it->second.m_Keywords[i];
             mset.m_originalKeywords[i] = it->second.m_originalKeywords[i];
+        }
+        for (int i = 0; i < 3; ++i)
+        {
+            mset.m_SemanticIdentifiers[i] = it->second.m_SemanticIdentifiers[i];
+            mset.m_originalSemanticIdentifiers[i] = it->second.m_originalSemanticIdentifiers[i];
         }
         mset.m_FileMasks = it->second.m_FileMasks;
         mset.m_originalFileMasks = it->second.m_originalFileMasks;
@@ -560,6 +566,39 @@ void EditorColourSet::Apply(HighlightLanguage lang, cbStyledTextCtrl* control, b
 
     control->SetLexer(mset.m_Lexers);
 
+    // Phase 1: reserve identifier sub-styles for semantic colouring.
+    // Invariant: sub-styles belong to the active lexer instance, so this must
+    // run after SetLexer() and before the style loop below (which colours
+    // 128..130) and the final Colourise(). FreeSubStyles() only clears the
+    // identifier classifiers, not the style values, which is why plugin-side
+    // calls do not need to re-apply the theme. Keyword sets 3/4 stay untouched.
+    if (mset.m_Lexers == wxSCI_LEX_CPP || mset.m_Lexers == wxSCI_LEX_CPPNOCASE)
+    {
+        const bool hasManual = !mset.m_SemanticIdentifiers[0].empty()
+                            || !mset.m_SemanticIdentifiers[1].empty()
+                            || !mset.m_SemanticIdentifiers[2].empty();
+        if (hasManual)
+        {
+            Manager::Get()->GetLogManager()->DebugLog("Semantic highlighting: Apply: hasManual -> SetSemanticIdentifiers");
+            cb::SetSemanticIdentifiers(control,
+                                       mset.m_SemanticIdentifiers[0],
+                                       mset.m_SemanticIdentifiers[1],
+                                       mset.m_SemanticIdentifiers[2]);
+        }
+        else if (control->GetSubStylesStart(wxSCI_C_IDENTIFIER) > 0)
+        {
+            Manager::Get()->GetLogManager()->DebugLog("Semantic highlighting: Apply: no manual, substyles exist -> FreeSubStyles");
+            // No manual identifiers: clear any previously configured classifier
+            // (manual or plugin-driven) so stale names do not linger and avoid
+            // allocating sub-styles when the feature is not used.
+            control->FreeSubStyles();
+        }
+        else
+        {
+            Manager::Get()->GetLogManager()->DebugLog("Semantic highlighting: Apply: no manual, no substyles -> skip");
+        }
+    }
+
     // Calling StyleClearAll above clears the style for the line numbers, so we have to re-apply it.
     ColourManager *colours = Manager::Get()->GetColourManager();
     control->StyleSetForeground(wxSCI_STYLE_LINENUMBER, colours->GetColour("editor_linenumbers_fg"));
@@ -695,6 +734,19 @@ void EditorColourSet::Save()
                 gsaved = true;
             }
         }
+        // Persist semantic identifier lists only when they differ from their
+        // empty defaults. Save() recreates the theme subtree, so clearing a
+        // list simply leaves no key behind.
+        static const wxString s_semanticKeys[] = { _T("classes"), _T("methods"), _T("variables") };
+        for (int i = 0; i < 3; ++i)
+        {
+            if (it->second.m_SemanticIdentifiers[i] != it->second.m_originalSemanticIdentifiers[i])
+            {
+                tmpkey = key + _T("/editor/identifiers/") + s_semanticKeys[i];
+                cfg->Write(tmpkey, it->second.m_SemanticIdentifiers[i]);
+                gsaved = true;
+            }
+        }
         tmpkey.Printf("%s/editor/filemasks", key.c_str());
         wxString tmparr = GetStringFromArray(it->second.m_FileMasks, ",");
         wxString tmparrorig = GetStringFromArray(it->second.m_originalFileMasks, ",");
@@ -799,6 +851,15 @@ void EditorColourSet::Load()
             if (cfg->Exists(tmpkey))
                 it->second.m_Keywords[i] = cfg->Read(tmpkey, wxEmptyString);
         }
+        // Defaults for semantic lists are empty, so a non-empty configured
+        // value is always re-written by Save() (which recreates this subtree).
+        static const wxString s_semanticKeys[] = { _T("classes"), _T("methods"), _T("variables") };
+        for (int i = 0; i < 3; ++i)
+        {
+            tmpkey = key + _T("/editor/identifiers/") + s_semanticKeys[i];
+            if (cfg->Exists(tmpkey))
+                it->second.m_SemanticIdentifiers[i] = cfg->Read(tmpkey, wxEmptyString);
+        }
         tmpkey.Printf("%s/editor/filemasks", key.c_str());
         if (cfg->Exists(tmpkey))
             it->second.m_FileMasks = GetArrayFromString(cfg->Read(tmpkey, wxEmptyString), ",");
@@ -819,6 +880,38 @@ void EditorColourSet::Reset(HighlightLanguage lang)
     ClearAllOptionColours();
     LoadAvailableSets();
     Load();
+}
+
+/// Normalise a semantic identifier list to a single space-separated string.
+/// wxScintilla::SetIdentifiers() accepts spaces, tabs and newlines; using one
+/// separator keeps configuration files readable and comparisons predictable.
+static wxString NormaliseSemanticIdentifiers(const wxString& identifiers)
+{
+    wxString tmp(_T(' '), identifiers.length()); // faster than using Alloc()
+
+    const wxChar *src = identifiers.c_str();
+    wxStringCharType *dst = const_cast<wxStringCharType*>(tmp.wx_str());
+    wxChar c;
+    size_t len = 0;
+
+    while ((c = *src))
+    {
+        ++src;
+        if (c > _T(' '))
+            *dst = c;
+        else
+        {
+            *dst = _T(' ');
+            while (*src && *src < _T(' '))
+                ++src;
+        }
+
+        ++dst;
+        ++len;
+    }
+
+    tmp.Truncate(len);
+    return tmp;
 }
 
 wxString& EditorColourSet::GetKeywords(HighlightLanguage lang, int idx)
@@ -860,6 +953,28 @@ void EditorColourSet::SetKeywords(HighlightLanguage lang, int idx, const wxStrin
         OptionSet& mset = m_Sets[lang];
         mset.m_Keywords[idx] = std::move(tmp);
     }
+}
+
+const wxString& EditorColourSet::GetSemanticIdentifier(HighlightLanguage lang, int category)
+{
+    if (category < 0 || category > 2)
+        category = 0;
+    return m_Sets[lang].m_SemanticIdentifiers[category];
+}
+
+void EditorColourSet::SetSemanticIdentifier(HighlightLanguage lang, int category,
+                                            const wxString& identifiers)
+{
+    if (lang != HL_NONE && category >= 0 && category < 3)
+        m_Sets[lang].m_SemanticIdentifiers[category] = NormaliseSemanticIdentifiers(identifiers);
+}
+
+void EditorColourSet::SetSemanticIdentifiers(HighlightLanguage lang, const wxString& classes,
+                                             const wxString& methods, const wxString& variables)
+{
+    SetSemanticIdentifier(lang, 0, classes);
+    SetSemanticIdentifier(lang, 1, methods);
+    SetSemanticIdentifier(lang, 2, variables);
 }
 
 const wxArrayString& EditorColourSet::GetFileMasks(HighlightLanguage lang)

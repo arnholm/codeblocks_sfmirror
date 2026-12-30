@@ -53,6 +53,7 @@
 #include "cbworkspace.h"
 #include <cbstyledtextctrl.h>
 #include <editor_hooks.h>
+#include <editor_utils.h>
 #include <filegroupsandmasks.h>
 #include <multiselectdlg.h>
 
@@ -129,6 +130,70 @@ namespace //anonymouse
 {
     // this auto-registers the plugin
     PluginRegistrant<ClgdCompletion> reg(_T("clangd_client"));
+
+    /// Collect the member names of one class-like token (class/struct or
+    /// namespace). \p includePrivate is false for inherited classes, matching
+    /// the historical semantic filter.
+    void AddSemanticClassMembers(TokenTree* tree, const Token* owner,
+                                 std::set<wxString>& classes,
+                                 std::set<wxString>& methods,
+                                 std::set<wxString>& variables,
+                                 TokenIdxSet& parsedOwners, bool includePrivate)
+    {
+        if (!owner || parsedOwners.find(owner->m_Index) != parsedOwners.end())
+            return;
+        parsedOwners.insert(owner->m_Index);
+
+        // Namespaces share the class/struct sub-style (no separate namespace style).
+        if (owner->m_TokenKind & (tkClass | tkNamespace))
+            classes.insert(owner->m_Name);
+
+        for (TokenIdxSet::const_iterator it = owner->m_Children.begin();
+             it != owner->m_Children.end(); ++it)
+        {
+            const Token* child = tree->at(*it);
+            if (!child)
+                continue;
+
+            if (child->m_TokenKind & tkAnyFunction)
+                methods.insert(child->m_Name);
+            else if (child->m_TokenKind == tkVariable
+                     && (includePrivate || child->m_Scope != tsPrivate))
+                variables.insert(child->m_Name);
+        }
+    }
+
+    /// Whole-tree pass needed to colour class/namespace/method declarations
+    /// that live in headers. This is read-only; the caller owns s_TokenTreeMutex.
+    void AddGlobalSemanticNames(const TokenTree* tree,
+                                std::set<wxString>& classes,
+                                std::set<wxString>& methods)
+    {
+        if (!tree)
+            return;
+        const TokenList* allTokens = tree->GetTokens();
+        if (!allTokens)
+            return;
+        for (TokenList::const_iterator it = allTokens->begin(); it != allTokens->end(); ++it)
+        {
+            const Token* token = *it;
+            if (!token || token->m_IsAnonymous)
+                continue;
+            if (token->m_TokenKind & (tkClass | tkNamespace))
+                classes.insert(token->m_Name);
+            else if (token->m_TokenKind & tkAnyFunction)
+                methods.insert(token->m_Name);
+        }
+    }
+
+    std::set<wxString> SemanticNamesFromString(const wxString& names)
+    {
+        std::set<wxString> result;
+        wxStringTokenizer tokenizer(names, " \t\r\n");
+        while (tokenizer.HasMoreTokens())
+            result.insert(tokenizer.GetNextToken());
+        return result;
+    }
 
     const char STX = '\u0002';
     const wxString STXstring = "\u0002";
@@ -5393,17 +5458,23 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
 // ----------------------------------------------------------------------------
 {
     if (!Manager::Get()->GetConfigManager(wxT("clangd_client"))->ReadBool(wxT("/semantic_keywords"), false))
+    {
+        CCLogger::Get()->DebugLog("Semantic highlighting: ClgdCompletion::UpdateEditorSyntax: skip (disabled)");
         return;
+    }
     if (!ed)
         ed = Manager::Get()->GetEditorManager()->GetBuiltinActiveEditor();
-    if (!ed || ed->GetControl()->GetLexer() != wxSCI_LEX_CPP)
+    // EditorColourSet::Apply() reserves the sub-styles for both C++ lexers.
+    const int lexer = ed ? ed->GetControl()->GetLexer() : wxSCI_LEX_NULL;
+    if (!ed || (lexer != wxSCI_LEX_CPP && lexer != wxSCI_LEX_CPPNOCASE))
         return;
     if (not GetLSP_Initialized(ed)) return;
 
     TokenIdxSet result;
-    int flags = tkAnyContainer | tkAnyFunction;
-    if (ed->GetFilename().EndsWith(wxT(".c")))
-        flags |= tkVariable;
+    // Class, function and variable tokens are all useful for semantic colours.
+    // tkAnyContainer also covers namespaces and typedefs: the historical
+    // implementation collected their member variables too.
+    const int flags = tkAnyContainer | tkAnyFunction | tkVariable;
 
     // -----------------------------------------------------
     //CC_LOCKER_TRACK_TT_MTX_LOCK(s_TokenTreeMutex)
@@ -5413,9 +5484,12 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
     wxString lockFuncLine = wxString::Format("%s_%d", __FUNCTION__, __LINE__);
     if (locker_result != true)
     {
-        // lock failed, do not block the UI thread, call back when idle
+        // lock failed, do not block the UI thread, call back when idle.
+        // Queue the filename instead of the editor pointer: the tab may be
+        // closed before the idle callback runs.
         if (GetIdleCallbackHandler()->IncrQCallbackOk(lockFuncLine))
-            GetIdleCallbackHandler()->QueueCallback(this, &ClgdCompletion::UpdateEditorSyntax, ed);
+            GetIdleCallbackHandler()->QueueCallback(this,
+                &ClgdCompletion::UpdateEditorSyntaxForFile, ed->GetFilename());
         return;
     }
     else /*lock succeeded*/
@@ -5425,80 +5499,126 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
     }
 
     bool hasTokenTreeLock = true;
-    GetParseManager()->GetParser().FindTokensInFile(hasTokenTreeLock, ed->GetFilename(), result, flags);
-    TokenTree* tree = GetParseManager()->GetParser().GetTokenTree();
-
-    std::set<wxString> varList;
-    TokenIdxSet parsedTokens;
-
-    for (TokenIdxSet::const_iterator it = result.begin(); it != result.end(); ++it)
+    // Release the tree lock on every exit path, even if an early return is
+    // added later. Keep s_TokenTreeMutex_Owner in sync with the real state.
+    struct UnlockGuard
     {
-        Token* token = tree->at(*it);
-        if (!token)
-            continue;
-        if (token->m_TokenKind == tkVariable) // global var - only added in C
+        bool& locked;
+        ~UnlockGuard()
         {
-            varList.insert(token->m_Name);
-            continue;
-        }
-        else if (token->m_TokenKind & tkAnyFunction) // find parent class
-        {
-            if (token->m_ParentIndex == wxNOT_FOUND)
-                continue;
-            else
-                token = tree->at(token->m_ParentIndex);
-        }
-        if (!token || parsedTokens.find(token->m_Index) != parsedTokens.end())
-            continue; // no need to check the same token multiple times
-        parsedTokens.insert(token->m_Index);
-        for (TokenIdxSet::const_iterator chIt = token->m_Children.begin();
-             chIt != token->m_Children.end(); ++chIt)
-        {
-            const Token* chToken = tree->at(*chIt);
-            if (chToken && chToken->m_TokenKind == tkVariable)
+            if (locked)
             {
-                varList.insert(chToken->m_Name);
+                CC_LOCKER_TRACK_TT_MTX_UNLOCK(s_TokenTreeMutex);
+                s_TokenTreeMutex_Owner = wxString();
+                locked = false;
             }
         }
-        // inherited members
-        if (token->m_Ancestors.empty())
-            tree->RecalcInheritanceChain(token);
-        for (TokenIdxSet::const_iterator ancIt = token->m_Ancestors.begin();
-             ancIt != token->m_Ancestors.end(); ++ancIt)
-        {
-            const Token* ancToken = tree->at(*ancIt);
-            if (!ancToken || parsedTokens.find(ancToken->m_Index) != parsedTokens.end())
-                continue;
-            for (TokenIdxSet::const_iterator chIt = ancToken->m_Children.begin();
-                 chIt != ancToken->m_Children.end(); ++chIt)
-            {
-                const Token* chToken = tree->at(*chIt);
-                if (   chToken && chToken->m_TokenKind == tkVariable
-                    && chToken->m_Scope != tsPrivate) // cannot inherit these...
-                {
-                    varList.insert(chToken->m_Name);
-                }
-            }
-        }
-    }
+    } unlockGuard{ hasTokenTreeLock };
 
-    // ---------------------------------------------------
-    CC_LOCKER_TRACK_TT_MTX_UNLOCK(s_TokenTreeMutex)
-    // ---------------------------------------------------
-    s_TokenTreeMutex_Owner = wxString();
-
-    EditorColourSet* colour_set = Manager::Get()->GetEditorManager()->GetColourSet();
-    if (!colour_set)
+    // GetParser() returns a Parser& (see parsemanager.h); take its address
+    // exactly as other call sites in this file do, then validate it.
+    ParserBase* parser = &(GetParseManager()->GetParser());
+    if (!parser)
         return;
+    parser->FindTokensInFile(hasTokenTreeLock, ed->GetFilename(), result, flags);
+    TokenTree* tree = parser->GetTokenTree();
 
-    wxString keywords = colour_set->GetKeywords(ed->GetLanguage(), 3);
-    for (std::set<wxString>::const_iterator keyIt = varList.begin();
-         keyIt != varList.end(); ++keyIt)
+    std::set<wxString> classNames;
+    std::set<wxString> methodNames;
+    std::set<wxString> variableNames;
+    TokenIdxSet parsedOwners;
+
+    if (tree)
     {
-        keywords += wxT(" ") + *keyIt;
+        for (TokenIdxSet::const_iterator it = result.begin(); it != result.end(); ++it)
+        {
+            Token* token = tree->at(*it);
+            if (!token)
+                continue;
+
+            // Variables local to this file (and, historically, globals in .c files).
+            if (token->m_TokenKind == tkVariable)
+            {
+                variableNames.insert(token->m_Name);
+                continue;
+            }
+
+            // Functions contribute their owning class; containers contribute
+            // themselves. Both are handled by AddSemanticClassMembers().
+            Token* owner = nullptr;
+            if (token->m_TokenKind & tkAnyFunction)
+            {
+                if (token->m_ParentIndex == wxNOT_FOUND)
+                    continue;
+                owner = tree->at(token->m_ParentIndex);
+            }
+            else if (token->m_TokenKind & tkAnyContainer)
+            {
+                owner = token;
+            }
+            else
+            {
+                continue;
+            }
+
+            AddSemanticClassMembers(tree, owner, classNames, methodNames, variableNames,
+                                    parsedOwners, true);
+            if (!owner)
+                continue;
+
+            // Inherited members are useful for calls made from a derived class.
+            if (owner->m_Ancestors.empty())
+                tree->RecalcInheritanceChain(owner);
+            for (TokenIdxSet::const_iterator ancIt = owner->m_Ancestors.begin();
+                 ancIt != owner->m_Ancestors.end(); ++ancIt)
+            {
+                AddSemanticClassMembers(tree, tree->at(*ancIt), classNames, methodNames,
+                                        variableNames, parsedOwners, false);
+            }
+        }
+
+        // Class and method declarations normally live in headers, so names from
+        // the whole token tree are needed to colour uses in implementation files.
+        AddGlobalSemanticNames(tree, classNames, methodNames);
     }
-    ed->GetControl()->SetKeyWords(3, keywords);
+
+    // The UnlockGuard declared above releases the tree lock here.
+
+    // Merge parser results with the persistent lists edited in the colour theme
+    // dialog. The merged lists are editor-local: they are not written back to
+    // the configuration, so projects cannot pollute the user's theme.
+    std::set<wxString> classes = classNames;
+    std::set<wxString> methods = methodNames;
+    std::set<wxString> variables = variableNames;
+    EditorColourSet* colour_set = Manager::Get()->GetEditorManager()->GetColourSet();
+    if (colour_set)
+    {
+        const HighlightLanguage lang = ed->GetLanguage();
+        const std::set<wxString> savedClasses =
+            SemanticNamesFromString(colour_set->GetSemanticIdentifier(lang, 0));
+        const std::set<wxString> savedMethods =
+            SemanticNamesFromString(colour_set->GetSemanticIdentifier(lang, 1));
+        const std::set<wxString> savedVariables =
+            SemanticNamesFromString(colour_set->GetSemanticIdentifier(lang, 2));
+
+        classes.insert(savedClasses.begin(), savedClasses.end());
+        methods.insert(savedMethods.begin(), savedMethods.end());
+        variables.insert(savedVariables.begin(), savedVariables.end());
+    }
+    CCLogger::Get()->DebugLog("Semantic highlighting: ClgdCompletion::UpdateEditorSyntax: applying semantic identifiers");
+    if (!cb::SetSemanticIdentifiers(ed->GetControl(), classes, methods, variables))
+    {
+        return;
+    }
     ed->GetControl()->Colourise(0, -1);
+}
+
+void ClgdCompletion::UpdateEditorSyntaxForFile(wxString filename)
+// ----------------------------------------------------------------------------
+{
+    cbEditor* ed = Manager::Get()->GetEditorManager()->GetBuiltinEditor(filename);
+    if (ed)
+        UpdateEditorSyntax(ed);
 }
 // ----------------------------------------------------------------------------
 void ClgdCompletion::InvokeToolbarTimer(cb_unused wxCommandEvent& event)
