@@ -5523,9 +5523,9 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
     parser->FindTokensInFile(hasTokenTreeLock, ed->GetFilename(), result, flags);
     TokenTree* tree = parser->GetTokenTree();
 
-    std::set<wxString> classNames;
-    std::set<wxString> methodNames;
-    std::set<wxString> variableNames;
+    std::set<wxString> classes;
+    std::set<wxString> methods;
+    std::set<wxString> variables;
     TokenIdxSet parsedOwners;
 
     if (tree)
@@ -5539,7 +5539,7 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
             // Variables local to this file (and, historically, globals in .c files).
             if (token->m_TokenKind == tkVariable)
             {
-                variableNames.insert(token->m_Name);
+                variables.insert(token->m_Name);
                 continue;
             }
 
@@ -5561,7 +5561,7 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
                 continue;
             }
 
-            AddSemanticClassMembers(tree, owner, classNames, methodNames, variableNames,
+            AddSemanticClassMembers(tree, owner, classes, methods, variables,
                                     parsedOwners, true);
             if (!owner)
                 continue;
@@ -5572,24 +5572,21 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
             for (TokenIdxSet::const_iterator ancIt = owner->m_Ancestors.begin();
                  ancIt != owner->m_Ancestors.end(); ++ancIt)
             {
-                AddSemanticClassMembers(tree, tree->at(*ancIt), classNames, methodNames,
-                                        variableNames, parsedOwners, false);
+                AddSemanticClassMembers(tree, tree->at(*ancIt), classes, methods,
+                                        variables, parsedOwners, false);
             }
         }
 
         // Class and method declarations normally live in headers, so names from
         // the whole token tree are needed to colour uses in implementation files.
-        AddGlobalSemanticNames(tree, classNames, methodNames);
+        AddGlobalSemanticNames(tree, classes, methods);
     }
-
     // The UnlockGuard declared above releases the tree lock here.
 
     // Merge parser results with the persistent lists edited in the colour theme
     // dialog. The merged lists are editor-local: they are not written back to
     // the configuration, so projects cannot pollute the user's theme.
-    std::set<wxString> classes = classNames;
-    std::set<wxString> methods = methodNames;
-    std::set<wxString> variables = variableNames;
+
     EditorColourSet* colour_set = Manager::Get()->GetEditorManager()->GetColourSet();
     if (colour_set)
     {
@@ -5606,7 +5603,7 @@ void ClgdCompletion::UpdateEditorSyntax(cbEditor* ed)
         variables.insert(savedVariables.begin(), savedVariables.end());
     }
     CCLogger::Get()->DebugLog("Semantic highlighting: ClgdCompletion::UpdateEditorSyntax: applying semantic identifiers");
-    if (!cb::SetSemanticIdentifiers(ed->GetControl(), classes, methods, variables))
+    if (!cb::SetSemanticIdentifiers(ed->GetControl(), std::move(classes), std::move(methods), std::move(variables)))
     {
         return;
     }
