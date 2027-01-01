@@ -1466,6 +1466,7 @@ void MouseEventsHandler::OnMouseRightDown(wxMouseEvent& event) /// Windows only
 
 
     m_didScroll = false;    //initialize // (ph 25/10/09)
+    m_dragging  = false;    // clear stale drag state from a previous press     // (ph 26/12/18)
 
     LOGIT("\n%s entered %p", __FUNCTION__, event.GetEventObject());
     if (m_ignoreThisEvent)
@@ -1650,6 +1651,25 @@ void MouseEventsHandler::OnMouseRightUp(wxMouseEvent& event) /// Windows only
     {
         event.Skip(); return; // (ph 26/04/16)
     }
+
+    // put the caret back where it was before the right-down moved it // (ph 26/12/18)
+    if (m_pStyledTextCtrl && m_lastCaretPosition != wxSCI_INVALID_POSITION)
+    {
+        wxScintilla* pEd    = m_pStyledTextCtrl;
+        const int caretPos  = m_lastCaretPosition;
+        const int firstLine = pEd->GetFirstVisibleLine();
+        const int xOffset   = pEd->GetXOffset();
+
+        pEd->CallAfter([pEd, caretPos, firstLine, xOffset]()
+        {
+            const int len = pEd->GetLength();
+            const int pos = (caretPos > len) ? len : caretPos;
+            pEd->SetSelection(pos, pos);
+            pEd->SetFirstVisibleLine(firstLine);
+            pEd->SetXOffset(xOffset);
+        });
+    }
+    // END NEW
 
     // a mouse scroll is done. Clear status
     m_isScrollKeyValid = false;
@@ -1930,6 +1950,21 @@ void MouseEventsHandler::OnMouseMotion(wxMouseEvent& event)
     // If we are here, the user has moved the mouse > 8 pixels.
     if (event.Dragging())
     {
+        // first drag event only; put the caret back immediately // (ph 26/12/18)
+        if (not m_dragging && m_pStyledTextCtrl
+            && m_lastCaretPosition != wxSCI_INVALID_POSITION)
+        {
+            wxScintilla* pEd   = m_pStyledTextCtrl;
+            const int caretPos = m_lastCaretPosition;
+            pEd->CallAfter([pEd, caretPos]()
+            {
+                const int len = pEd->GetLength();
+                const int pos = (caretPos > len) ? len : caretPos;
+                pEd->SetSelection(pos, pos);
+            });
+        }
+        // END NEW
+
         m_dragging = true;
 
         // Calculate deltas for this specific frame to determine scroll speed

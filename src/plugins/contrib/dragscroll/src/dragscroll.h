@@ -293,7 +293,9 @@ private:
     wxWindow* m_pLastExitedWindow  = nullptr;
     wxString  m_LastEnteredWindowTitle;
     wxString  m_LastExitedWindowTitle;
-    int       m_lastCaretPosition = -1;
+    //-int       m_lastCaretPosition = -1;
+    int       m_lastCaretPosition = wxSCI_INVALID_POSITION;  // default value // (ph 26/12/18)
+
     bool      m_isScrollKeyValid  = false; //(ph 2024/07/17)
 
     wxScintilla* m_pStyledTextCtrl = 0;
@@ -318,12 +320,13 @@ private:
     DECLARE_EVENT_TABLE()
 };
 //----------------------------------------
-#define VERSION "1.5.02 26/09/17"
+#define VERSION "1.5.03 26/12/18"
 //----------------------------------------
 //versions
 // ----------------------------------------------------------------------------
 //  Modification History
 // ----------------------------------------------------------------------------
+// 1.5.03   2026/12/18 Return the cursor to it's pre-scrolling position
 // 1.5.02   2026/09/17 Re-instate dead zone (mouse jitter) checking (see DRAG_THRESHOLD_SQ)
 // 1.5.01   2026/09/02 Refactor Linux mouse events !commited
 // 1.5.00   2026/08/16 Restrict scroll to either horizontal or vertical !ccommited
